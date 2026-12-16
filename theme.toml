@@ -1,5 +1,5 @@
 name = "YearWeave"
-license = "MIT"
+license = "GPL-3.0"
 licenselink = "https://github.com/yezihack/hugo-theme-yearweave/blob/main/LICENSE"
 description = "A refined Hugo theme for timeless writing, thoughtful archives, and minimalist editorial storytelling. 岁月有序，文字无界。"
 homepage = "https://github.com/yezihack/hugo-theme-yearweave"
@@ -14,5 +14,6 @@ min_version = "0.101.0"
 
 [original]
   name = "Poison"
+  author = "Luke Orth"
   homepage = "https://poison.lukeorth.com/"
   repo = "https://github.com/lukeorth/poison"

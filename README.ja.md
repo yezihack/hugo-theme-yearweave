@@ -1,16 +1,16 @@
 # YearWeave
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-F2B83E.svg)](./LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-F2B83E.svg)](https://github.com/yezihack/hugo-theme-yearweave/blob/main/LICENSE)
 [![Hugo](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-222222?style=flat&logo=github)](https://yezihack.github.io/hugo-theme-yearweave/)
 
-**[English](./README.md) | [简体中文](./README.cn.md) | [日本語](./README.ja.md)** | **[ライブデモ](https://yezihack.github.io/hugo-theme-yearweave/)**
+**[English](https://github.com/yezihack/hugo-theme-yearweave/blob/main/README.md) | [简体中文](https://github.com/yezihack/hugo-theme-yearweave/blob/main/README.cn.md) | [日本語](https://github.com/yezihack/hugo-theme-yearweave/blob/main/README.ja.md)** | **[ライブデモ](https://yezihack.github.io/hugo-theme-yearweave/)**
 
 > 長く読み返せる文章、整然とした年別アーカイブ、そしてミニマルな編集デザインのための洗練された Hugo テーマ。
 >
 > 歳月は整然と、言葉は境界なく。（岁月有序，文字无界。）
 
-![YearWeave テーマのスクリーンショット](./images/screenshot.png)
+![YearWeave テーマのスクリーンショット](https://raw.githubusercontent.com/yezihack/hugo-theme-yearweave/main/images/screenshot.png)
 
 ## 主な特徴
 
@@ -22,6 +22,16 @@
 - **高速ローカル検索＆ランダム記事** — Fuse.js による全文検索（`Ctrl+K` / `/` ショートカット・検索履歴付き）とワンクリックのランダム記事ジャンプ。
 - **技術ブログ向け機能を標準搭載** — ローカル KaTeX 数式、コピーボタン付きコードブロック、タブ切替、Mermaid / PlantUML 図表、YouTube / Bilibili レスポンシブ動画埋め込み。
 - **完全レスポンシブ対応** — デスクトップ・タブレット・390px モバイルで横スクロールゼロ、モバイル専用の目次ドロワーを搭載。
+
+## オリジナルの Poison テーマとの主な違い
+
+YearWeave は [Poison](https://github.com/lukeorth/poison)（GPL-3.0）をベースに、複数年にわたる大規模な技術ブログ・アーカイブ向けに全面刷新されています：
+
+- **刷新された 3 カラム編集レイアウト**：固定サイドバー、ゆったりとした中央の本文カラム、ページ種別に応じて変化する右スティッキーレール（年別ジャンプ / カテゴリ統計 / タグクラウド / リアルタイム追従目次）を搭載。
+- **ギャラリー形式のトップページと年別アーカイブの分離**：トップページは 1 ページ 10 記事の均一な 5×2 グリッド＋ウィンドウ付きページネーション、`/posts/` は最新記事のフィーチャーカードと折りたたみ年別タイムライン・年ジャンプ（`/posts/#posts-YYYY`）を提供。
+- **ネイティブ執筆ヒートマップ**：外部グラフライブラリ不要で直近 12 か月および各年の投稿頻度を可視化。
+- **インタラクティブな探索機能**：Fuse.js + `index.json` による高速オフライン検索（`Ctrl+K` / `/`・検索履歴付き）、ランダム記事ボタン、カテゴリフォーカスビュー、ドラッグ回転可能な 3D タググローブを追加。
+- **洗練された配色・UI とサブパス完全対応**：View Transitions による斜め切替、ズレのないサイドバー操作、17 種の内蔵 SVG ソーシャルアイコン（`params.socials`）、モバイル目次ドロワー、YouTube/Bilibili ショートコード、GitHub Pages サブパス環境への完全対応を実現。
 
 ## クイックスタート
 
@@ -182,7 +192,7 @@ L1–L3 の自動検証ゲート（テンプレート検査・JS 構文チェッ
 
 ## ライセンス
 
-[MIT License](./LICENSE) の下で公開されています。
+オリジナルの [Poison](https://github.com/lukeorth/poison) テーマとのライセンス互換性を保ち、[GNU General Public License v3.0 (GPL-3.0)](https://github.com/yezihack/hugo-theme-yearweave/blob/main/LICENSE) の下で公開されています。
 
 ## クレジット
 

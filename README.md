@@ -1,16 +1,16 @@
 # YearWeave
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-F2B83E.svg)](./LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-F2B83E.svg)](https://github.com/yezihack/hugo-theme-yearweave/blob/main/LICENSE)
 [![Hugo](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-222222?style=flat&logo=github)](https://yezihack.github.io/hugo-theme-yearweave/)
 
-**[English](./README.md) | [简体中文](./README.cn.md) | [日本語](./README.ja.md)** | **[Live Demo](https://yezihack.github.io/hugo-theme-yearweave/)**
+**[English](https://github.com/yezihack/hugo-theme-yearweave/blob/main/README.md) | [简体中文](https://github.com/yezihack/hugo-theme-yearweave/blob/main/README.cn.md) | [日本語](https://github.com/yezihack/hugo-theme-yearweave/blob/main/README.ja.md)** | **[Live Demo](https://yezihack.github.io/hugo-theme-yearweave/)**
 
 > A refined Hugo theme for timeless writing, thoughtful archives, and minimalist editorial storytelling.
 >
 > 岁月有序，文字无界。
 
-![YearWeave Theme Screenshot](./images/screenshot.png)
+![YearWeave Theme Screenshot](https://raw.githubusercontent.com/yezihack/hugo-theme-yearweave/main/images/screenshot.png)
 
 ## Features
 
@@ -22,6 +22,16 @@
 - **Instant Local Search & Random Discovery** — Fuse.js full-text search (`Ctrl+K` / `/`) with search history, plus one-click random post navigation.
 - **Technical Writing Ready** — Self-hosted KaTeX math formulas, code blocks with copy button, tabbed content, Mermaid/PlantUML diagrams, and responsive YouTube / Bilibili video embeds.
 - **Responsive & Accessible** — Clean single-row mobile header navigation, mobile TOC drawer, and zero horizontal overflow.
+
+## Why YearWeave (Differences from Poison)
+
+YearWeave started from [Poison](https://github.com/lukeorth/poison) (GPL-3.0) and has been substantially redesigned for multi-year, high-volume technical archives:
+
+- **Completely Redesigned Three-Column Editorial Layout** — Replaces Poison's two-column layout with a fixed minimal sidebar, a wide centered reading column, and a context-aware sticky right rail (archive year-jump on list pages, category counts on `/categories/`, tag cloud on `/tags/`, and live scrollspy TOC on articles).
+- **Split Gallery Homepage & Chronological Archive** — Homepage uses a balanced 5×2 (10 cards per page) gallery grid with windowed pagination, while `/posts/` offers a dedicated Chronicle Archive with a featured latest essay card, collapsible year sections, and cross-page year jumping (`/posts/#posts-YYYY`).
+- **Built-in Annual Writing Heatmap** — Native JS GitHub-style contribution calendar with rolling 12-month and per-year selector, with zero external chart libraries.
+- **Interactive Discovery Pages** — Adds a full-text offline search page (`Ctrl+K` / `/`) powered by Fuse.js + `index.json` with search history, a one-click Random Article button, a focus-drawer Category Index (`/categories/`), and an interactive draggable 3D Fibonacci Tag Globe (`/tags/`).
+- **Refined Visual System & Motion** — Introduces an editorial obsidian-dark & warm paper-light palette with View Transitions 45° diagonal sweep, zero-shift sidebar controls, flexible `params.socials` with 17 built-in SVG icons, mobile TOC drawer, YouTube/Bilibili shortcodes, and full GitHub Pages subpath compatibility (no `<base href>`).
 
 ## Quick Start
 
@@ -182,7 +192,7 @@ Run the automated L1–L3 check gate (template hygiene + JS syntax + zero-warnin
 
 ## License
 
-Released under the [MIT License](./LICENSE).
+Released under the [GNU General Public License v3.0 (GPL-3.0)](https://github.com/yezihack/hugo-theme-yearweave/blob/main/LICENSE), preserving full license compatibility with the original [Poison](https://github.com/lukeorth/poison) theme.
 
 ## Credits
 

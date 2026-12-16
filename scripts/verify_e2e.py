@@ -341,7 +341,7 @@ def run_suite(build_dir, repo_root, screenshots_dir=None):
             assert brand_check["brand"] == "YearWeave", f"Unexpected brand: {brand_check}"
             assert "岁月有序" in brand_check["lead"], f"Unexpected sidebar intro: {brand_check}"
             assert brand_check["logoLoaded"], f"Logo failed to load: {brand_check}"
-            assert brand_check["hasRepoLink"] and "MIT License" in brand_check["footText"], f"Bottom-left footer mismatch: {brand_check}"
+            assert brand_check["hasRepoLink"] and "GPL-3.0 License" in brand_check["footText"], f"Bottom-left footer mismatch: {brand_check}"
             assert brand_check["floatingCount"] == 0, f"Floating menu must be removed, found {brand_check['floatingCount']}"
 
             # Verify sidebar socials (GitHub, X, RSS) render cleanly with zero-shift hover in dark & light modes

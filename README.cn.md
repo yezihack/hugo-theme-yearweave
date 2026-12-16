@@ -1,16 +1,16 @@
 # YearWeave（年织）
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-F2B83E.svg)](./LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-F2B83E.svg)](https://github.com/yezihack/hugo-theme-yearweave/blob/main/LICENSE)
 [![Hugo](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-222222?style=flat&logo=github)](https://yezihack.github.io/hugo-theme-yearweave/)
 
-**[English](./README.md) | [简体中文](./README.cn.md) | [日本語](./README.ja.md)** | **[在线演示](https://yezihack.github.io/hugo-theme-yearweave/)**
+**[English](https://github.com/yezihack/hugo-theme-yearweave/blob/main/README.md) | [简体中文](https://github.com/yezihack/hugo-theme-yearweave/blob/main/README.cn.md) | [日本語](https://github.com/yezihack/hugo-theme-yearweave/blob/main/README.ja.md)** | **[在线演示](https://yezihack.github.io/hugo-theme-yearweave/)**
 
 > 一款克制、耐读的开源 Hugo 博客主题，专为长期写作、年份归档与极简编辑部叙事而设计。
 >
 > 岁月有序，文字无界。
 
-![YearWeave 主题截图](./images/screenshot.png)
+![YearWeave 主题截图](https://raw.githubusercontent.com/yezihack/hugo-theme-yearweave/main/images/screenshot.png)
 
 ## 特性一览
 
@@ -22,6 +22,16 @@
 - **本地全文检索与随机漫游** — 基于 Fuse.js 的离线搜索（`Ctrl+K` / `/` 快捷键 + 搜索历史）与随机文章发现。
 - **技术写作开箱即用** — 本地 KaTeX 数学公式、代码块一键复制、标签页、Mermaid / PlantUML 图表，以及 YouTube / Bilibili 响应式视频嵌入。
 - **全端响应式** — 桌面端、窄屏与 390px 手机端零横向溢出，移动端提供独立目录抽屉。
+
+## 与原版 Poison 的核心差异
+
+YearWeave 衍生自 [Poison](https://github.com/lukeorth/poison)（GPL-3.0），面向多年跨度、高密度技术博客进行了深度重构：
+
+- **重构三栏编辑部布局**：在原版双栏基础上重构为固定左栏 + 宽裕居中阅读区 + 场景化吸顶右栏（年份跳转 / 分类统计 / 标签云 / 实时滚动高亮 TOC）。
+- **首页分页展厅与编年归档分离**：首页采用规整的 5×2（每页 10 篇）双列展厅与窗口化分页；`/posts/` 提供最新文章特写卡、按年折叠时间线与跨页年份锚点定位（`/posts/#posts-YYYY`）。
+- **原生年度写作热力图**：零外部图表库依赖，支持「最近 12 个月」与任意年份切换。
+- **离线检索与多维发现页**：新增基于 Fuse.js + `index.json` 的本地全文检索（`Ctrl+K` / `/` 与搜索历史）、随机文章漫游、聚焦抽屉分类索引与可拖拽 3D 标签球。
+- **编辑部视觉与子路径兼容**：全新黑曜石深色 / 暖纸浅色色板与 45° View Transitions 切换、侧栏交互零位移、`params.socials` 17 种内置矢量图标、移动端目录抽屉、YouTube/Bilibili 响应式短代码，以及完整的 GitHub Pages 项目子路径兼容。
 
 ## 快速开始
 
@@ -182,7 +192,7 @@ outputs:
 
 ## 开源协议
 
-本项目基于 [MIT License](./LICENSE) 开源。
+本项目基于 [GNU General Public License v3.0 (GPL-3.0)](https://github.com/yezihack/hugo-theme-yearweave/blob/main/LICENSE) 开源，与上游 [Poison](https://github.com/lukeorth/poison) 主题保持许可证兼容。
 
 ## 致谢
 

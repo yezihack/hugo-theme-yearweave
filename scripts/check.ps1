@@ -43,12 +43,16 @@ if ($badFloat) {
     throw "Deprecated floating-menu reference found (must remain deleted):`n$($badFloat -join "`n")"
 }
 
-# Rule 7: Ensure trilingual READMEs (EN/ZH/JA) exist, cross-link each other, and include Hugo quick start
+# Rule 7: Ensure trilingual READMEs (EN/ZH/JA) exist, cross-link each other, include Hugo quick start,
+# and satisfy Hugo Themes registry requirements (root hugo.toml + absolute raw image URLs in README.md)
+if (-not (Test-Path "$Root\hugo.toml")) {
+    throw "Missing root hugo.toml declaring [module.hugoVersion] (required by themes.gohugo.io)"
+}
 foreach ($doc in @("README.md", "README.cn.md", "README.ja.md")) {
     $docPath = Join-Path $Root $doc
     if (-not (Test-Path $docPath)) { throw "Missing required documentation file: $doc" }
     $docText = Get-Content -Raw -Encoding UTF8 $docPath
-    foreach ($link in @("./README.md", "./README.cn.md", "./README.ja.md", "hugo new site")) {
+    foreach ($link in @("README.md", "README.cn.md", "README.ja.md", "hugo new site", "https://raw.githubusercontent.com/yezihack/hugo-theme-yearweave/main/images/screenshot.png")) {
         if (-not $docText.Contains($link)) {
             throw "$doc is missing required reference: $link"
         }

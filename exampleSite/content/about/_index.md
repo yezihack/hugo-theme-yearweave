@@ -3,7 +3,7 @@ title: "About YearWeave"
 date: 2026-12-16
 ---
 
-**YearWeave（年织）** is a refined, MIT-licensed Hugo theme crafted for timeless writing, thoughtful archives, and minimalist editorial storytelling.
+**YearWeave（年织）** is a refined, GPL-3.0-licensed Hugo theme crafted for timeless writing, thoughtful archives, and minimalist editorial storytelling.
 
 > 岁月有序，文字无界。
 
@@ -17,4 +17,4 @@ date: 2026-12-16
 
 ## Open Source
 
-YearWeave is open-sourced under the MIT License: [github.com/yezihack/hugo-theme-yearweave](https://github.com/yezihack/hugo-theme-yearweave).
+YearWeave is open-sourced under the GNU GPL-3.0 License: [github.com/yezihack/hugo-theme-yearweave](https://github.com/yezihack/hugo-theme-yearweave).

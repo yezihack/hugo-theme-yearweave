@@ -3,7 +3,7 @@ title: "About YearWeave"
 date: 2026-12-16
 ---
 
-**YearWeave（年织）** 是一款面向长期技术写作与时间归档的极简 Hugo 主题，采用 MIT 协议开源。
+**YearWeave（年织）** 是一款面向长期技术写作与时间归档的极简 Hugo 主题，采用 GNU GPL-3.0 协议开源。
 
 > 岁月有序，文字无界。Timeless writing, thoughtful archives.
 
@@ -20,4 +20,4 @@ date: 2026-12-16
 本演示站由仓库内置的 GitHub Actions 工作流自动构建并部署至 GitHub Pages。
 
 - GitHub 仓库：[yezihack/hugo-theme-yearweave](https://github.com/yezihack/hugo-theme-yearweave)
-- 开源协议：MIT License
+- 开源协议：GNU GPL-3.0 License
