@@ -1,0 +1,15 @@
+{{ partial "head/head.html" . }}
+    {{ $hasToc := false }}
+    {{ if and (eq .Kind "page") (not .Params.hideToc) (not .Site.Params.hideToc) }}
+        {{ if findRE "<li" .TableOfContents }}{{ $hasToc = true }}{{ end }}
+    {{ end }}
+    <body class="{{if .Site.Params.layoutReverse}}layout-reverse {{end}}{{if .Site.Params.dark_mode}}dark-theme{{end}}{{ if eq .Kind "page" }} post-page{{ end }}{{ if $hasToc }} has-toc{{ else }} has-rail{{ end }}">
+        <div class="wrapper">
+            {{ partial "sidebar/sidebar.html" . }}
+            <main class="content container">
+                {{ block "main" . -}}{{- end }}
+            </main>
+            {{ block "sidebar" . }}{{ partial "page_rail.html" . }}{{ end }}
+        </div>
+    </body>
+</html>

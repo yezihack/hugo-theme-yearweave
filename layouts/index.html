@@ -1,0 +1,7 @@
+{{ define "main" -}}
+{{ $frontPageTypes := default (slice "posts") .Site.Params.front_page_content }}
+{{ $allPages := where .Site.RegularPages "Type" "in" $frontPageTypes }}
+{{ $pages := (.Paginate $allPages).Pages }}
+{{ partial "posts/gallery.html" (dict "Pages" $pages "TotalCount" (len $allPages) "Context" .) }}
+{{ partial "pagination.html" . }}
+{{- end }}

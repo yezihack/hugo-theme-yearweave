@@ -1,0 +1,4 @@
+{{ define "main" -}}
+{{ partial "posts/gallery.html" (dict "Pages" .Pages "Context" .) }}
+{{ partial "heatmap.html" . }}
+{{- end }}

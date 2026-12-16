@@ -1,0 +1,13 @@
+{{- $.Scratch.Add "index" slice -}}
+{{- $sections := default (slice "posts") .Site.Params.mainSections -}}
+{{- range where .Site.RegularPages "Type" "in" $sections -}}
+  {{- $summary := .Summary | plainify | truncate 200 -}}
+  {{- $content := .Plain | plainify | truncate 500 -}}
+  {{- $tagLinks := dict -}}
+  {{- range .Params.tags -}}
+    {{- $tagLinks = merge $tagLinks (dict . (printf "/tags/%s/" (. | urlize) | relURL)) -}}
+  {{- end -}}
+  {{- $.Scratch.Add "index" (dict "title" .Title "date" (.Date.Format "2006-01-02") "permalink" .RelPermalink "summary" $summary "content" $content "tags" .Params.tags "tagLinks" $tagLinks "categories" .Params.categories) -}}
+{{- end -}}
+{{- $.Scratch.Get "index" | jsonify -}}
+

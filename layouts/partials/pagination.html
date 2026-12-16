@@ -1,0 +1,32 @@
+{{ $pag := .Paginator }}
+{{ if and $pag (gt $pag.TotalPages 1) }}
+<hr>
+<div class="footer">
+<nav id="page-nav" aria-label="分页导航">
+    {{ if $pag.HasPrev }}
+    <a href="{{ $pag.Prev.URL | relURL }}" rel="prev" class="extend prev">&laquo; {{ T "Prev" | default "Previous" }}</a>
+    {{ end }}
+    {{ $cur := $pag.PageNumber }}
+    {{ $total := $pag.TotalPages }}
+    {{ $prevEllipsis := false }}
+    {{ range $pag.Pagers }}
+        {{ $n := .PageNumber }}
+        {{ $show := or (eq $n 1) (eq $n $total) (and (ge $n (sub $cur 2)) (le $n (add $cur 2))) }}
+        {{ if $show }}
+            {{ $prevEllipsis = false }}
+            {{ if eq . $pag }}
+            <span class="page-number current" aria-current="page">{{ $n }}</span>
+            {{ else }}
+            <a href="{{ .URL | relURL }}">{{ $n }}</a>
+            {{ end }}
+        {{ else if not $prevEllipsis }}
+            {{ $prevEllipsis = true }}
+            <span class="page-ellipsis" aria-hidden="true">…</span>
+        {{ end }}
+    {{ end }}
+    {{ if $pag.HasNext }}
+    <a href="{{ $pag.Next.URL | relURL }}" rel="next" class="extend next">{{ T "Next" | default "Next" }} &raquo;</a>
+    {{ end }}
+</nav>
+</div>
+{{ end }}

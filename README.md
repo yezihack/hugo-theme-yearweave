@@ -1,0 +1,139 @@
+# YearWeave
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-F2B83E.svg)](./LICENSE)
+[![Hugo](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
+
+**[English](./README.md) | [简体中文](./README.cn.md)**
+
+> A refined Hugo theme for timeless writing, thoughtful archives, and minimalist editorial storytelling.
+>
+> 岁月有序，文字无界。
+
+![YearWeave Theme Screenshot](./images/screenshot.png)
+
+## Features
+
+- **Editorial Gallery Archive** — Posts grouped chronologically by year with collapsible sections, featured latest essay card, and instant right-rail year jumping.
+- **Three-Column Balanced Layout** — Fixed minimal sidebar, generous reading column, and context-aware right rail (archive years, category counts, hot tags, or live scrollspy TOC).
+- **Dark & Warm Paper-Light Modes** — Deep obsidian dark palette and cream editorial light palette with View Transitions diagonal sweep animation.
+- **Contribution Heatmap** — Interactive GitHub-style writing heatmap with selectable rolling 12-month and per-year views.
+- **Interactive Category Index & 3D Tag Globe** — Focused category preview drawer and draggable Fibonacci-sphere tag visualization.
+- **Instant Local Search & Random Discovery** — Fuse.js full-text search (`Ctrl+K` / `/`) with search history, plus one-click random post navigation.
+- **Technical Writing Ready** — Self-hosted KaTeX math formulas, code blocks with copy button, tabbed content, Mermaid/PlantUML diagrams, and responsive YouTube / Bilibili video embeds.
+- **Responsive & Accessible** — Clean single-row mobile header navigation, mobile TOC drawer, and zero horizontal overflow.
+
+## Quick Start
+
+### 1. Install Theme
+
+```bash
+# Add as a Git submodule (recommended)
+git submodule add https://github.com/yezihack/hugo-theme-yearweave.git themes/hugo-theme-yearweave
+
+# Or clone directly
+git clone https://github.com/yezihack/hugo-theme-yearweave.git themes/hugo-theme-yearweave
+```
+
+### 2. Configure
+
+Copy the example configuration:
+
+```bash
+cp themes/hugo-theme-yearweave/exampleSite/hugo.toml ./
+```
+
+Edit `hugo.toml`:
+
+```toml
+baseURL = 'https://your-domain.com/'
+title = "YearWeave"
+theme = "hugo-theme-yearweave"
+
+[Author]
+    name = "Your Name"
+
+[params]
+    brand = "YearWeave"
+    brand_image = "/images/logo-mark.png"
+    favicon = "/images/favicon.png"
+    description = "Timeless writing, thoughtful archives. 岁月有序，文字无界。"
+    dark_mode = true
+    heatmap_enable = true
+
+    menu = [
+        {Name = "Home", URL = "/"},
+        {Name = "Posts", URL = "/posts/"},
+        {Name = "Categories", URL = "/categories/"},
+        {Name = "Tags", URL = "/tags/"},
+        {Name = "About", URL = "/about/"}
+    ]
+```
+
+### 3. Create Content & Preview
+
+```bash
+hugo new posts/hello-world.md
+hugo new about/_index.md
+hugo server
+```
+
+Open `http://localhost:1313` in your browser.
+
+## Writing Posts
+
+Front matter example:
+
+```yaml
+---
+title: "Post Title"
+date: 2026-01-15
+description: "Brief description"
+tags: ["hugo", "editorial"]
+categories: ["writing"]
+---
+```
+
+### Video Embeds
+
+Embed YouTube or Bilibili videos anywhere in the article body:
+
+```markdown
+{{< youtube "https://www.youtube.com/watch?v=aqz-KE-bpKQ" >}}
+{{< bilibili "https://www.bilibili.com/video/BV1xx411c7mD" >}}
+
+<!-- Or with bare IDs -->
+{{< youtube gXT0iZQCYUw >}}
+{{< bilibili BV1gj1WzUEVG >}}
+```
+
+### Local Search Page
+
+Create `content/search/_index.md`:
+
+```yaml
+---
+title: "Search"
+slug: "search"
+outputs:
+  - html
+---
+```
+
+Ensure `[outputs]` in `hugo.toml` includes `home = ["HTML", "RSS", "JSON"]`.
+
+## Development & Verification
+
+Run the automated L1–L3 check gate (template hygiene + JS syntax + zero-warning Hugo build + desktop/mobile Playwright E2E suite):
+
+```powershell
+./scripts/check.ps1
+```
+
+## License
+
+Released under the [MIT License](./LICENSE).
+
+## Credits
+
+- Built with inspiration from [Poison](https://github.com/lukeorth/poison) by Luke Orth and [Hyde](https://github.com/mdo/hyde) by Mark Otto.
+- Maintained by [yezihack](https://github.com/yezihack).

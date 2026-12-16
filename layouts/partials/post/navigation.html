@@ -1,0 +1,47 @@
+<hr>
+<div class="footer">
+    {{ if .Params.series }}
+    {{ $postTitle := .Title }}
+    {{ $seriesSlug := .Params.series | urlize }}
+    <p>
+    This is a post in the <b><a href="{{ printf "series/%s/" $seriesSlug | relURL }}">{{ .Params.series }}</a></b> series.
+        {{ $series := .Site.GetPage (printf "series/%s" $seriesSlug) }}
+        {{ with $series }}
+        <br>Other posts in this series:
+        <ul class="series">
+            {{ range .Pages }}
+            <li>
+                {{ .Date | time.Format ":date_long" }} -
+                {{ if ne .Title $postTitle }}
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                {{ else }}
+                    {{ .Title }}
+                {{ end }}
+            </li>
+            {{ end }}
+        </ul>
+        {{ end }}
+    </p>
+    {{ else }}
+        {{ if .PrevInSection }}
+            <div class="previous-post">
+                <a href="{{ .PrevInSection.RelPermalink }}">
+                    <span>« Previous</span>
+                    <br>
+                    {{ .PrevInSection.Title | truncate 50 "..."}}
+                </a>
+            </div>
+        {{ end }}
+        {{ if .NextInSection }}
+            <div class="next-post">
+                <a href="{{ .NextInSection.RelPermalink }}">
+                    <span>Next »</span>
+                    <br>
+                    {{ .NextInSection.Title | truncate 50 "..." }}
+                </a>
+            </div>
+        {{ end }}
+    {{ end }}
+</div>
+
+

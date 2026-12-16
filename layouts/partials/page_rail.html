@@ -1,0 +1,66 @@
+{{/* 非文章页右栏：按页面类型给出归档年份、分类统计或标签云 */}}
+{{ $railType := "archive" }}
+{{ if eq .Type "categories" }}{{ $railType = "categories" }}{{ end }}
+{{ if eq .Type "tags" }}{{ $railType = "tags" }}{{ end }}
+{{ $archiveTypes := default (slice "posts") site.Params.mainSections }}
+{{ $archivePages := where site.RegularPages "Type" "in" $archiveTypes }}
+{{ if not $archivePages }}{{ $archivePages = site.RegularPages }}{{ end }}
+<aside class="page-rail{{ if .Site.Params.layoutReverse }} layout-reverse{{ end }}">
+  <div class="page-rail-inner">
+    {{ if eq $railType "categories" }}
+      <p class="rail-eyebrow">Category index</p>
+      <h2 class="rail-title">分类统计</h2>
+      <ul class="rail-list">
+        {{ range first 8 site.Taxonomies.categories.ByCount }}
+          <li>
+            <a href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span><span>{{ .Count }}</span></a>
+          </li>
+        {{ end }}
+      </ul>
+      {{ if eq .Kind "term" }}
+        <div class="rail-divider"></div>
+        <p class="rail-eyebrow">Selected category</p>
+        <h2 class="rail-title">{{ .Title }}</h2>
+        <p class="rail-note">{{ len .Pages }} 篇文章</p>
+        <ul class="rail-list">
+          {{ range first 5 .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+        </ul>
+      {{ end }}
+
+    {{ else if eq $railType "tags" }}
+      <p class="rail-eyebrow">Tag cloud</p>
+      <h2 class="rail-title">热门标签</h2>
+      <div class="rail-tags">
+        {{ range first 14 site.Taxonomies.tags.ByCount }}
+          <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}<sup>{{ .Count }}</sup></a>
+        {{ end }}
+      </div>
+      {{ if eq .Kind "term" }}
+        <div class="rail-divider"></div>
+        <p class="rail-eyebrow">Selected tag</p>
+        <h2 class="rail-title">{{ .Title }}</h2>
+        <p class="rail-note">{{ len .Pages }} 篇文章</p>
+        <ul class="rail-list">
+          {{ range first 5 .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+        </ul>
+      {{ end }}
+
+    {{ else }}
+      <p class="rail-eyebrow">Archive</p>
+      <h2 class="rail-title">年份跳转</h2>
+      <ul class="rail-years">
+        {{ range $archivePages.GroupByDate "2006" }}
+          <li><a href="{{ relURL "/posts/" }}#posts-{{ .Key }}"><span>{{ .Key }}</span><span>{{ len .Pages }}</span></a></li>
+        {{ end }}
+      </ul>
+      <div class="rail-divider"></div>
+      <p class="rail-eyebrow">Latest</p>
+      <h2 class="rail-title">最近文章</h2>
+      <ul class="rail-list">
+        {{ range first 5 $archivePages }}
+          <li><a href="{{ .RelPermalink }}"><span>{{ .Title }}</span></a></li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  </div>
+</aside>

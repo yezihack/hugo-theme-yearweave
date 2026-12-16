@@ -1,0 +1,7 @@
+<div class="article-toc {{if .Site.Params.layoutReverse}}layout-reverse{{end}}">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      {{ if findRE "<li" .TableOfContents }}{{ .TableOfContents }}{{ end }}
+      <button type="button" class="toc-back-to-top">回到顶部 ↑</button>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="yw-gold" x1="36" y1="28" x2="220" y2="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE18C"/>
+      <stop offset="52%" stop-color="#F2B83E"/>
+      <stop offset="100%" stop-color="#BD8217"/>
+    </linearGradient>
+    <linearGradient id="yw-ring" x1="24" y1="24" x2="232" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD873" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#B87E16" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer chronicle dial ring (subtle gap at top-right for editorial lightness) -->
+  <path d="M 164 31 A 104 104 0 1 1 92 31" stroke="url(#yw-ring)" stroke-width="8.5" stroke-linecap="round"/>
+
+  <!-- Subtle inner annual ring arc -->
+  <circle cx="128" cy="128" r="76" stroke="url(#yw-gold)" stroke-width="3" stroke-dasharray="14 10" stroke-opacity="0.45"/>
+
+  <!-- Horizontal timeline weft threads (left & right of central knot) -->
+  <line x1="54" y1="128" x2="104" y2="128" stroke="url(#yw-gold)" stroke-width="7.5" stroke-linecap="round"/>
+  <line x1="152" y1="128" x2="202" y2="128" stroke="url(#yw-gold)" stroke-width="7.5" stroke-linecap="round"/>
+
+  <!-- Woven Y warp strands: two curving editorial ribbons meeting at the center -->
+  <path d="M 80 68 C 80 100, 102 114, 128 128" stroke="url(#yw-gold)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 176 68 C 176 100, 154 114, 128 128" stroke="url(#yw-gold)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 128 148 L 128 196" stroke="url(#yw-gold)" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Delicate upper horizon accent bar (editorial crest) -->
+  <line x1="112" y1="36" x2="144" y2="36" stroke="url(#yw-gold)" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Central woven diamond node (echoes sidebar ◆ END motif) -->
+  <polygon points="128,110 146,128 128,146 110,128" fill="url(#yw-gold)"/>
+  <polygon points="128,120 136,128 128,136 120,128" fill="#181818" fill-opacity="0.72"/>
+</svg>

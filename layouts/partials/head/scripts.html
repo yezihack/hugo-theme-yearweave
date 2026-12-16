@@ -1,0 +1,79 @@
+{{/* Personal/custom script for light/dark mode and tabs */}}
+{{ $js := slice
+      (resources.Get "js/light_dark.js")
+      (resources.Get "js/tabs.js") }}
+
+{{/* Locally hosted code for KaTeX */}}
+{{ $js = $js | append
+      (resources.Get "js/lib/katex.js")
+      (resources.Get "js/lib/auto-render.js") }}
+
+{{/* Personal/custom scripts for KaTeX */}}
+{{ $js = $js | append (resources.Get "js/katex.js") }}
+
+{{/* Personal/custom scripts for table of contents */}}
+{{ if not .Site.Params.hideToc }}
+    {{ $js = $js | append (resources.Get "js/toc.js") (resources.Get "js/mobile_toc.js") }}
+{{ end }}
+
+{{/* Personal/custom scripts for codeblocks */}}
+{{ $js = $js | append (resources.Get "js/codeblock.js") }}
+
+{{/* 新增: 返回顶部按钮功能 */}}
+{{ $js = $js | append (resources.Get "js/back_to_top.js") }}
+
+{{/* 新增: 全局搜索快捷键 */}}
+{{ $js = $js | append (resources.Get "js/global_search_shortcut.js") }}
+
+{{/* 新增: 随机访问文章功能 */}}
+{{ $js = $js | append (resources.Get "js/random-post.js") }}
+
+{{/* 新增: 文章列表按年份折叠 */}}
+{{ $js = $js | append (resources.Get "js/year-collapse.js") }}
+
+{{/* 新增: 分类索引聚焦交互 */}}
+{{ $js = $js | append (resources.Get "js/category-index.js") }}
+
+{{/* 新增: 文章热力图（年份切换） */}}
+{{ $js = $js | append (resources.Get "js/heatmap.js") }}
+
+{{/* 搜索页使用独立的 bundle 目标名，避免 Hugo 资源缓存复用普通页的 bundle */}}
+{{ $bundleTarget := "js/bundle.js" }}
+{{ if eq .Type "search" }}
+    {{ $bundleTarget = "js/search-bundle.js" }}
+    {{ $js = $js | append
+          (resources.Get "js/lib/fuse.js")
+          (resources.Get "js/search_history.js")
+          (resources.Get "js/search.js") }}
+{{ end }}
+
+{{ $js_bundle := $js | resources.Concat $bundleTarget | minify | fingerprint }}
+
+<script defer language="javascript" type="text/javascript" src="{{ $js_bundle.RelPermalink }}"></script>
+
+
+{{ if .Site.Params.plausible }}
+<script defer data-domain="{{ .Site.Params.plausible_domain }}" src="{{ .Site.Params.plausible_script }}"></script>
+{{ end -}}
+
+{{ if hugo.IsProduction -}}
+  {{ template "_internal/google_analytics.html" . -}}
+{{ end -}}
+
+{{ if .Site.Params.baidu_analytics }}
+<script>
+  var _hmt = _hmt || [];
+  (function() {
+    var hm = document.createElement("script");
+    hm.src = "https://hm.baidu.com/hm.js?{{ .Site.Params.baidu_analytics }}";
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(hm, s);
+  })();
+</script>
+{{ end -}}
+
+{{/* Busuanzi visitor statistics (optional, disabled by default) */}}
+{{ if .Site.Params.busuanzi_enable }}
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+{{ end -}}
+

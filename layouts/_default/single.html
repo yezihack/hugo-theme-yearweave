@@ -1,0 +1,21 @@
+{{ define "main" -}}
+<div class="post">
+  {{ partial "post/info.html" . }}
+  {{ if findRE "<li" .TableOfContents }}
+  <button type="button" class="mobile-toc-toggle" aria-expanded="false" aria-controls="TableOfContents">目录</button>
+  <div class="toc-backdrop" aria-hidden="true"></div>
+  {{ end }}
+  {{ .Content }}
+  {{ partial "post/navigation.html" . }}
+  {{ if or (.Site.Params.remark42) (.Site.DisqusShortname) }}
+    {{ partial "post/comments.html" . }}
+  {{ end }}
+</div>
+{{- end }}
+{{ define "sidebar" }}
+  {{ if and (not .Params.hideToc) (not .Site.Params.hideToc) (findRE "<li" .TableOfContents) }}
+    {{ partial "table_of_contents.html" . }}
+  {{ else }}
+    {{ partial "page_rail.html" . }}
+  {{ end }}
+{{ end }}

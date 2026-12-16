@@ -1,0 +1,17 @@
+<div class="sidebar-about">
+    <h1 class="brand">
+        {{ if .Site.Params.brand_image }}
+            <a class="brand-mark-link" href="{{ "/" | relURL }}">
+                <img src="{{ .Site.Params.brand_image | relURL }}" alt="brand image">
+            </a>
+        {{ end }}
+        {{ if .Site.Params.brand }}
+            <a class="brand-word-link" href="{{ "/" | relURL }}">
+                <span>{{ .Site.Params.brand }}</span>
+            </a>
+        {{ end }}
+    </h1>
+    <p class="lead">
+    {{ with .Site.Params.description }}{{. | safeHTML}}{{end}}
+    </p>
+</div>

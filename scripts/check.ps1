@@ -1,0 +1,85 @@
+param(
+    [string]$ScreenshotsDir = ""
+)
+
+$ErrorActionPreference = "Stop"
+$Root = Split-Path -Parent $PSScriptRoot
+
+Write-Host "==> [1/4] L1/L2 Static Template & HTML Hygiene Gate" -ForegroundColor Cyan
+
+# Rule 1: Ban <base href=...> in layouts (breaks static preview, relative fetch, and #anchors)
+$baseTag = Select-String -Path "$Root\layouts\**\*.html" -Pattern '<base\s+href=' -ErrorAction SilentlyContinue
+if ($baseTag) {
+    throw "Forbidden <base href=...> found in templates (breaks local previews & anchor links):`n$($baseTag -join "`n")"
+}
+
+# Rule 2: Ban invalid Go reference time "2001-02-03"
+$badTime = Select-String -Path "$Root\layouts\**\*.html" -Pattern '2001-02-03' -ErrorAction SilentlyContinue
+if ($badTime) {
+    throw "Invalid Go time format '2001-02-03' found (must use 2006-01-02):`n$($badTime -join "`n")"
+}
+
+# Rule 3: Ensure search data-tag-base has trailing slash
+$badTagBase = Select-String -Path "$Root\layouts\search\list.html" -Pattern 'data-tag-base="\{\{\s*relURL\s+"tags"\s*\}\}"' -ErrorAction SilentlyContinue
+if ($badTagBase) {
+    throw "layouts/search/list.html data-tag-base must include trailing slash ('tags/'):`n$($badTagBase -join "`n")"
+}
+
+# Rule 4: Ensure pagination <nav> is properly closed
+$pagContent = Get-Content -Raw "$Root\layouts\partials\pagination.html"
+if (($pagContent -match '<nav\b') -and -not ($pagContent -match '</nav>')) {
+    throw "Unclosed <nav> tag in layouts/partials/pagination.html"
+}
+
+# Rule 5: Ensure bundled katex.css points to ../katex/fonts/ (not broken fonts/)
+$badKatex = Select-String -Path "$Root\assets\css\lib\katex.css" -Pattern 'url\(fonts/KaTeX_' -ErrorAction SilentlyContinue
+if ($badKatex) {
+    throw "Broken relative KaTeX font URL found in assets/css/lib/katex.css (must use ../katex/fonts/)"
+}
+
+# Rule 6: Ensure deprecated circular floating-menu stays completely removed
+$badFloat = Select-String -Path "$Root\layouts\**\*.html","$Root\assets\css\*.css" -Pattern 'floating-menu|floatingBtn' -ErrorAction SilentlyContinue
+if ($badFloat) {
+    throw "Deprecated floating-menu reference found (must remain deleted):`n$($badFloat -join "`n")"
+}
+
+Write-Host "    Template hygiene checks passed." -ForegroundColor Green
+
+Write-Host "==> [2/4] L2 JavaScript Syntax Gate (node --check)" -ForegroundColor Cyan
+$jsFiles = Get-ChildItem "$Root\assets\js" -Filter "*.js" -File
+foreach ($f in $jsFiles) {
+    & node --check $f.FullName
+    if ($LASTEXITCODE -ne 0) {
+        throw "JavaScript syntax check failed for $($f.FullName)"
+    }
+}
+Write-Host "    Checked $($jsFiles.Count) theme JS files: 0 syntax errors." -ForegroundColor Green
+
+Write-Host "==> [3/4] L2 Hugo Build Gate (0 errors, 0 warnings)" -ForegroundColor Cyan
+$tmpBuild = Join-Path ([System.IO.Path]::GetTempPath()) ("yearweave-check-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
+try {
+    $hugoOut = & hugo --noBuildLock -s "$Root\exampleSite" -d $tmpBuild 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {
+        throw "Hugo build failed:`n$hugoOut"
+    }
+    if ($hugoOut -match '(?m)^\s*WARN\b') {
+        throw "Hugo build emitted warnings (must be 0 warnings):`n$hugoOut"
+    }
+    Write-Host "    Hugo build succeeded cleanly with 0 errors and 0 warnings." -ForegroundColor Green
+
+    Write-Host "==> [4/4] L3 Live Runtime & Regression Proof (Playwright)" -ForegroundColor Cyan
+    $pyArgs = @("$Root\scripts\verify_e2e.py", "--build-dir", $tmpBuild, "--repo-root", $Root)
+    if ($ScreenshotsDir -ne "") {
+        $pyArgs += @("--screenshots", $ScreenshotsDir)
+    }
+    & python @pyArgs
+    if ($LASTEXITCODE -ne 0) {
+        throw "Playwright L3 verification failed!"
+    }
+} finally {
+    if (Test-Path $tmpBuild) {
+        Remove-Item -Recurse -Force $tmpBuild -ErrorAction SilentlyContinue
+    }
+}
+
+Write-Host "`nALL L1-L3 GATES PASSED!" -ForegroundColor Green
