@@ -4,8 +4,10 @@
         {{ partial "sidebar/menu.html" . }}
         <div class="sidebar-foot">
             <div class="sidebar-divider" aria-hidden="true"><span></span><em>END</em></div>
-            {{ partial "light_dark.html" . }}
-            {{ partial "sidebar/socials.html" . }}
+            <div class="sidebar-tools">
+                {{ partial "sidebar/socials.html" . }}
+                {{ partial "light_dark.html" . }}
+            </div>
             {{ partial "sidebar/stats.html" . }}
             {{ partial "sidebar/copyright.html" . }}
         </div>

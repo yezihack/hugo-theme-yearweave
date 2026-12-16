@@ -76,7 +76,32 @@ def check_lowercase_menu_compat(repo_root):
         links = re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', nav)
         expected = [("/", "Home"), ("/posts/", "Posts"), ("/categories/", "Categories"), ("/tags/", "Tags"), ("/about/", "About")]
         assert links == expected, f"Case-insensitive menu check failed: got {links}, expected {expected}"
-        print("  [PASS] Lowercase/mixed-case params.menu keys render all 5 items.")
+
+        # Also test flat *_url social params (github_url, x_url, bilibili_url, bare email_url)
+        toml_flat = re.sub(r"socials = \[[\s\S]*?\]", "", toml, count=1)
+        toml_flat = toml_flat.replace(
+            "rss_icon = true",
+            'github_url = "https://github.com/example"\n'
+            '    x_url = "https://x.com/example"\n'
+            '    bilibili_url = "https://space.bilibili.com/123"\n'
+            '    email_url = "hello@example.com"\n'
+            '    rss_icon = true',
+            1,
+        )
+        open(os.path.join(tmp, "hugo.toml"), "w", encoding="utf-8").write(toml_flat)
+        out_dir2 = os.path.join(tmp, "public_flat")
+        subprocess.run(["hugo", "--noBuildLock", "-s", tmp, "-d", out_dir2], check=True, stdout=subprocess.DEVNULL)
+        html2 = open(os.path.join(out_dir2, "index.html"), encoding="utf-8").read()
+        socials = re.findall(r'data-social="([^"]+)"[^>]*href="([^"]+)"', html2)
+        expected_socials = [
+            ("github", "https://github.com/example"),
+            ("x", "https://x.com/example"),
+            ("bilibili", "https://space.bilibili.com/123"),
+            ("email", "mailto:hello@example.com"),
+            ("rss", "/posts/index.xml"),
+        ]
+        assert socials == expected_socials, f"Flat *_url socials check failed: got {socials}, expected {expected_socials}"
+        print("  [PASS] Lowercase/mixed-case params.menu & flat *_url socials (github/x/bilibili/email/rss) verified.")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -317,7 +342,38 @@ def run_suite(build_dir, repo_root, screenshots_dir=None):
             assert brand_check["logoLoaded"], f"Logo failed to load: {brand_check}"
             assert brand_check["hasRepoLink"] and "MIT License" in brand_check["footText"], f"Bottom-left footer mismatch: {brand_check}"
             assert brand_check["floatingCount"] == 0, f"Floating menu must be removed, found {brand_check['floatingCount']}"
-            print("  [PASS] YearWeave brand/logo/intro/footer verified & circular floating menu completely removed.")
+
+            # Verify sidebar socials (GitHub, X, RSS) render cleanly with zero-shift hover in dark & light modes
+            socials_info = page.evaluate("""() => Array.from(document.querySelectorAll('.sidebar-socials .social')).map(a => {
+                const r = a.getBoundingClientRect();
+                return {
+                    id: a.dataset.social,
+                    href: a.getAttribute('href'),
+                    rel: a.getAttribute('rel') || '',
+                    hasSvg: !!a.querySelector('svg'),
+                    w: Math.round(r.width),
+                    h: Math.round(r.height)
+                };
+            })""")
+            assert [s["id"] for s in socials_info] == ["github", "x", "rss"], f"Unexpected sidebar socials: {socials_info}"
+            assert all(s["hasSvg"] and s["w"] >= 32 and s["h"] >= 32 and "noopener" in s["rel"] for s in socials_info), f"Invalid social icon geometry/rel: {socials_info}"
+
+            for smode in ["dark", "light"]:
+                if smode == "light":
+                    page.evaluate("document.body.classList.remove('dark-theme')")
+                else:
+                    page.evaluate("document.body.classList.add('dark-theme')")
+                page.wait_for_timeout(120)
+                first_soc = page.locator('.sidebar-socials .social[data-social="x"]')
+                page.mouse.move(5, 5)
+                page.wait_for_timeout(150)
+                r0 = first_soc.bounding_box()
+                first_soc.hover()
+                page.wait_for_timeout(200)
+                r1 = first_soc.bounding_box()
+                assert abs(r1["x"] - r0["x"]) <= 0.5 and abs(r1["y"] - r0["y"]) <= 0.5, f"Social icon shifted on hover ({smode}): {r0} vs {r1}"
+            page.evaluate("document.body.classList.add('dark-theme')")
+            print("  [PASS] YearWeave brand/logo/intro/footer, socials (GitHub/X/RSS zero-shift), & floating-menu removal verified.")
 
             # 5. Heatmap & year selector on /posts/
             page.goto(base + "/posts/", wait_until="networkidle")

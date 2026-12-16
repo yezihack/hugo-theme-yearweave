@@ -74,6 +74,19 @@ pluralizelisttitles = false
         {Name = "About", URL = "/about/"}
     ]
 
+    # 侧边栏社交链接（推荐数组写法，按顺序展示；也兼容扁平写法 github_url / x_url / email_url 等）
+    # 内置图标 icon：github, x, twitter, bilibili, youtube, telegram, discord,
+    #               linkedin, gitlab, mastodon, bluesky, weibo, zhihu, instagram,
+    #               facebook, matrix, email（其他名称默认使用地球图标）
+    socials = [
+        { name = "GitHub", icon = "github", url = "https://github.com/yezihack/hugo-theme-yearweave" },
+        { name = "X", icon = "x", url = "https://x.com/" },
+        # { name = "Bilibili", icon = "bilibili", url = "https://space.bilibili.com/your-id" },
+        # { name = "YouTube", icon = "youtube", url = "https://youtube.com/@your-handle" },
+        # { name = "Telegram", icon = "telegram", url = "https://t.me/your-handle" },
+        # { name = "Email", icon = "email", url = "mailto:you@example.com" }
+    ]
+
     # 侧边栏是否显示 RSS 图标
     rss_icon = true
 

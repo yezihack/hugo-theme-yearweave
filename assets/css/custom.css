@@ -5088,12 +5088,11 @@ body:not(.dark-theme) .sidebar-sticky .sidebar-random-box { color: var(--text-co
 }
 .gallery-feature-tags .post-tag { padding: 3px 7px; border: 1px solid var(--gallery-line); border-radius: 0; background: transparent; color: var(--list-color); font-size: 10px; }
 
-/* 矮屏幕：侧栏收起次要信息，保证四项导航一屏可见 */
+/* 矮屏幕：侧栏收起次要信息，保证五项导航与社交栏一屏可见 */
 @media (min-width: 48em) and (max-height: 700px) {
     body > .wrapper > .sidebar .sidebar-sticky { padding-top: 24px; padding-bottom: 16px; }
     .sidebar-sticky .lead { margin: 14px 0 18px; }
     .sidebar-sticky .sidebar-foot { padding-top: 12px; }
-    .sidebar-sticky .sidebar-foot .social,
     .sidebar-sticky .sidebar-foot .site-stats,
     .sidebar-sticky .sidebar-foot .footnote { display: none; }
 }
@@ -5157,6 +5156,7 @@ body:not(.dark-theme) .sidebar-sticky .sidebar-random-box { color: var(--text-co
     .sidebar-sticky .sidebar-foot::before { display: none; }
     .sidebar-foot .light-dark { position: absolute; top: 12px; right: 16px; margin: 0; }
     .sidebar-sticky .sidebar-foot .socials,
+    .sidebar-sticky .sidebar-foot .sidebar-socials,
     .sidebar-sticky .sidebar-foot .social,
     .sidebar-sticky .sidebar-foot .site-stats,
     .sidebar-sticky .sidebar-foot .footnote { display: none; }
@@ -5773,16 +5773,70 @@ body .sidebar .sidebar-sticky .side-nav > a::before {
 body .sidebar .sidebar-sticky .side-nav > a:hover::before,
 body .sidebar .sidebar-sticky .side-nav > a.is-active::before { color: var(--gallery-accent-strong); }
 
-/* 侧栏底部按钮（明暗切换 / 社交图标）点击与悬停零位移 */
+/* 侧栏底部工具行：左侧社交图标 + 右侧明暗切换，点击与悬停零位移 */
+body .sidebar .sidebar-sticky .sidebar-foot .sidebar-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 14px;
+}
+body .sidebar .sidebar-sticky .sidebar-foot .sidebar-tools .light-dark {
+    flex: 0 0 auto;
+    margin: 0 0 0 auto;
+}
+body .sidebar .sidebar-sticky .sidebar-foot .sidebar-socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
 body .sidebar .sidebar-sticky .sidebar-foot .btn-light-dark,
 body .sidebar .sidebar-sticky .sidebar-foot .btn-light-dark:hover,
 body .sidebar .sidebar-sticky .sidebar-foot .btn-light-dark:active {
+    margin: 0;
     transform: none;
 }
-body .sidebar .sidebar-sticky .sidebar-foot .social,
-body .sidebar .sidebar-sticky .sidebar-foot .social:hover,
-body .sidebar .sidebar-sticky .sidebar-foot .social:active {
+body .sidebar .sidebar-sticky .sidebar-foot .btn-light-dark:hover {
+    border-color: var(--gallery-accent-strong);
+    background: var(--gallery-surface-hover);
+}
+body .sidebar .sidebar-sticky .sidebar-foot .sidebar-socials .social,
+body:not(.dark-theme) .sidebar .sidebar-sticky .sidebar-foot .sidebar-socials .social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--gallery-line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--list-color) !important;
+    text-decoration: none !important;
     transform: none;
+    transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+body .sidebar .sidebar-sticky .sidebar-foot .sidebar-socials .social:hover,
+body .sidebar .sidebar-sticky .sidebar-foot .sidebar-socials .social:focus-visible,
+body .sidebar .sidebar-sticky .sidebar-foot .sidebar-socials .social:active,
+body:not(.dark-theme) .sidebar .sidebar-sticky .sidebar-foot .sidebar-socials .social:hover,
+body:not(.dark-theme) .sidebar .sidebar-sticky .sidebar-foot .sidebar-socials .social:focus-visible,
+body:not(.dark-theme) .sidebar .sidebar-sticky .sidebar-foot .sidebar-socials .social:active {
+    border-color: var(--gallery-accent-strong);
+    background: var(--gallery-surface-hover);
+    color: var(--gallery-accent-strong) !important;
+    box-shadow: none;
+    transform: none;
+}
+body .sidebar .sidebar-sticky .sidebar-foot .sidebar-socials .social svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+    flex: none;
 }
 
 /* 矮桌面屏（如 1280×720 / 125% 缩放）：收紧垂直节奏确保 5 项导航一屏完整显示 */

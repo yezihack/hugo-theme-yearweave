@@ -67,7 +67,17 @@ theme = "hugo-theme-yearweave"
         {Name = "Tags", URL = "/tags/"},
         {Name = "About", URL = "/about/"}
     ]
+
+    # 侧边栏社交链接（推荐数组写法；也兼容 github_url / x_url / email_url 等扁平写法）
+    socials = [
+        { name = "GitHub", icon = "github", url = "https://github.com/your-name" },
+        { name = "X", icon = "x", url = "https://x.com/your-handle" },
+        { name = "Email", icon = "email", url = "mailto:you@example.com" }
+    ]
+    rss_icon = true
 ```
+
+内置支持的社交图标：`github`、`x`、`twitter`、`bilibili`、`youtube`、`telegram`、`discord`、`linkedin`、`gitlab`、`mastodon`、`bluesky`、`weibo`、`zhihu`、`instagram`、`facebook`、`matrix`、`email`（其他自定义名称自动回退为地球链接图标）。同样支持扁平参数写法（如 `github_url`、`x_url`、`bilibili_url`、`email_url` 等）。
 
 ### 3. 创建文章并本地预览
 

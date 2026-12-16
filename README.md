@@ -67,7 +67,17 @@ theme = "hugo-theme-yearweave"
         {Name = "Tags", URL = "/tags/"},
         {Name = "About", URL = "/about/"}
     ]
+
+    # Social links (ordered list; flat keys like github_url / x_url / email_url are also supported)
+    socials = [
+        { name = "GitHub", icon = "github", url = "https://github.com/your-name" },
+        { name = "X", icon = "x", url = "https://x.com/your-handle" },
+        { name = "Email", icon = "email", url = "mailto:you@example.com" }
+    ]
+    rss_icon = true
 ```
+
+Supported built-in social icons: `github`, `x`, `twitter`, `bilibili`, `youtube`, `telegram`, `discord`, `linkedin`, `gitlab`, `mastodon`, `bluesky`, `weibo`, `zhihu`, `instagram`, `facebook`, `matrix`, `email` (any custom icon falls back to a clean globe icon). Flat keys (`github_url`, `x_url`, `bilibili_url`, `youtube_url`, `telegram_url`, `email_url`, etc.) also work out of the box.
 
 ### 3. Create Content & Preview
 
