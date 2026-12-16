@@ -46,16 +46,17 @@ jobs:
           HUGO_ENVIRONMENT: production
           HUGO_ENV: production
         run: |
+          THEMES_DIR="$(dirname "${GITHUB_WORKSPACE}")"
           THEME_DIR="$(basename "${GITHUB_WORKSPACE}")"
           BASE_URL="${{ steps.pages.outputs.base_url }}"
           BASE_URL="${BASE_URL%/}/"
-          echo "Building demoSite with theme=${THEME_DIR} baseURL=${BASE_URL}"
+          echo "Building demoSite with themesDir=${THEMES_DIR} theme=${THEME_DIR} baseURL=${BASE_URL}"
           hugo \
             --gc \
             --minify \
             --panicOnWarning \
             --source demoSite \
-            --themesDir .. \
+            --themesDir "${THEMES_DIR}" \
             --theme "${THEME_DIR}" \
             --destination "${GITHUB_WORKSPACE}/public" \
             --baseURL "${BASE_URL}"
