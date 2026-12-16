@@ -1,6 +1,8 @@
 {{ $pages := .Pages }}
 {{ $totalCount := default (len $pages) .TotalCount }}
-<div class="gallery-archive">
+{{ $paginated := default false .Paginated }}
+{{ $pag := .Paginator }}
+<div class="gallery-archive{{ if $paginated }} gallery-archive--paged{{ end }}">
     <header class="gallery-hero">
         <div>
             <p class="gallery-eyebrow">Archive / 文章归档</p>
@@ -8,7 +10,11 @@
         </div>
         <div class="gallery-stat">
             <div class="gallery-count">{{ $totalCount }}<span> 篇文章</span></div>
-            <p>按年份归档 · 展厅视图</p>
+            {{ if and $paginated $pag (gt $pag.TotalPages 1) }}
+                <p>第 {{ $pag.PageNumber }} / {{ $pag.TotalPages }} 页 · 本页 {{ len $pages }} 篇</p>
+            {{ else }}
+                <p>按年份归档 · 展厅视图</p>
+            {{ end }}
         </div>
     </header>
 
@@ -18,10 +24,10 @@
         </a>
         <div class="gallery-chips">
             {{ with $pages }}
-                {{ $feature := index . 0 }}
-                {{ with $feature.Params.tags }}
+                {{ $firstPost := index . 0 }}
+                {{ with $firstPost.Params.tags }}
                     {{ range first 4 . }}
-                        <a class="gallery-chip" href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">{{ . }}</a>
+                        {{ with (trim (printf "%v" .) " ") }}<a class="gallery-chip" href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ end }}
                     {{ end }}
                 {{ end }}
             {{ end }}
@@ -31,63 +37,84 @@
     </div>
 
     {{ with $pages }}
-        {{ $feature := index . 0 }}
-        {{ $summary := $feature.Summary | plainify }}
-        {{ $summary = replace $summary "\r" " " }}
-        {{ $summary = replace $summary "\n" " " }}
-        <article class="gallery-feature">
-            <div class="gallery-feature-copy">
-                <p class="gallery-eyebrow">Latest / 最新文章</p>
-                <h2><a href="{{ $feature.RelPermalink }}">{{ $feature.Title }}</a></h2>
-                <p class="gallery-feature-summary">{{ $summary | truncate 110 "…" }}</p>
-                <div class="gallery-feature-meta">
-                    <time datetime="{{ $feature.Date.Format "2006-01-02" }}">{{ $feature.Date.Format "2006.01.02" }}</time>
-                    <span class="gallery-feature-tags">
-                        {{ with $feature.Params.tags }}{{ range first 4 . }}<span class="post-tag">{{ . }}</span>{{ end }}{{ end }}
-                    </span>
+        {{ if $paginated }}
+            <ul class="posts-list posts-list--paged">
+                {{ range . }}
+                    <li class="post-item">
+                        <a class="post-item-link" href="{{ .RelPermalink }}">
+                            <span class="post-card-top">
+                                <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+                                <span class="post-category">{{ if .Params.categories }}{{ index .Params.categories 0 }}{{ else }}未分类{{ end }}</span>
+                            </span>
+                            <h3 class="post-title">{{ .Title }}</h3>
+                            <p class="post-excerpt">{{ .Summary | plainify | truncate 82 "…" }}</p>
+                            <span class="post-arrow" aria-hidden="true">↗</span>
+                            <span class="post-meta">
+                                {{ with .Params.tags }}{{ range first 2 . }}{{ with (trim (printf "%v" .) " ") }}<span class="post-tag">{{ . }}</span>{{ end }}{{ end }}{{ end }}
+                            </span>
+                        </a>
+                    </li>
+                {{ end }}
+            </ul>
+        {{ else }}
+            {{ $feature := index . 0 }}
+            {{ $summary := $feature.Summary | plainify }}
+            {{ $summary = replace $summary "\r" " " }}
+            {{ $summary = replace $summary "\n" " " }}
+            <article class="gallery-feature">
+                <div class="gallery-feature-copy">
+                    <p class="gallery-eyebrow">Latest / 最新文章</p>
+                    <h2><a href="{{ $feature.RelPermalink }}">{{ $feature.Title }}</a></h2>
+                    <p class="gallery-feature-summary">{{ $summary | truncate 110 "…" }}</p>
+                    <div class="gallery-feature-meta">
+                        <time datetime="{{ $feature.Date.Format "2006-01-02" }}">{{ $feature.Date.Format "2006.01.02" }}</time>
+                        <span class="gallery-feature-tags">
+                            {{ with $feature.Params.tags }}{{ range first 4 . }}{{ with (trim (printf "%v" .) " ") }}<span class="post-tag">{{ . }}</span>{{ end }}{{ end }}{{ end }}
+                        </span>
+                    </div>
+                    <a class="gallery-feature-link" href="{{ $feature.RelPermalink }}">阅读文章 ↗</a>
                 </div>
-                <a class="gallery-feature-link" href="{{ $feature.RelPermalink }}">阅读文章 ↗</a>
-            </div>
-            <div class="gallery-feature-type" aria-hidden="true"><span>{{ $feature.Date.Format "2006" }}</span></div>
-        </article>
+                <div class="gallery-feature-type" aria-hidden="true"><span>{{ $feature.Date.Format "2006" }}</span></div>
+            </article>
 
-        <div class="posts-timeline">
-            {{ range $index, $group := .GroupByDate "2006" }}
-                {{ $visiblePages := slice }}
-                {{ range $group.Pages }}
-                    {{ if ne .RelPermalink $feature.RelPermalink }}
-                        {{ $visiblePages = $visiblePages | append . }}
+            <div class="posts-timeline">
+                {{ range $index, $group := .GroupByDate "2006" }}
+                    {{ $visiblePages := slice }}
+                    {{ range $group.Pages }}
+                        {{ if ne .RelPermalink $feature.RelPermalink }}
+                            {{ $visiblePages = $visiblePages | append . }}
+                        {{ end }}
+                    {{ end }}
+                    {{ if gt (len $visiblePages) 0 }}
+                    <section class="year-section{{ if ne $index 0 }} is-collapsed{{ end }}" data-year="{{ $group.Key }}">
+                        <button type="button" class="year-header" aria-expanded="{{ eq $index 0 }}" aria-controls="posts-{{ $group.Key }}">
+                            <h2 class="year-title">{{ $group.Key }}</h2>
+                            <span class="year-rule" aria-hidden="true"></span>
+                            <span class="year-count">{{ len $group.Pages }} posts</span>
+                            <span class="year-toggle" aria-hidden="true"></span>
+                        </button>
+                        <ul class="posts-list" id="posts-{{ $group.Key }}">
+                            {{ range $visiblePages }}
+                                <li class="post-item">
+                                    <a class="post-item-link" href="{{ .RelPermalink }}">
+                                        <span class="post-card-top">
+                                            <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
+                                            <span class="post-category">{{ if .Params.categories }}{{ index .Params.categories 0 }}{{ else }}未分类{{ end }}</span>
+                                        </span>
+                                        <h3 class="post-title">{{ .Title }}</h3>
+                                        <p class="post-excerpt">{{ .Summary | plainify | truncate 82 "…" }}</p>
+                                        <span class="post-arrow" aria-hidden="true">↗</span>
+                                        <span class="post-meta">
+                                            {{ with .Params.tags }}{{ range first 2 . }}{{ with (trim (printf "%v" .) " ") }}<span class="post-tag">{{ . }}</span>{{ end }}{{ end }}{{ end }}
+                                        </span>
+                                    </a>
+                                </li>
+                            {{ end }}
+                        </ul>
+                    </section>
                     {{ end }}
                 {{ end }}
-                {{ if gt (len $visiblePages) 0 }}
-                <section class="year-section{{ if ne $index 0 }} is-collapsed{{ end }}" data-year="{{ $group.Key }}">
-                    <button type="button" class="year-header" aria-expanded="{{ eq $index 0 }}" aria-controls="posts-{{ $group.Key }}">
-                        <h2 class="year-title">{{ $group.Key }}</h2>
-                        <span class="year-rule" aria-hidden="true"></span>
-                        <span class="year-count">{{ len $group.Pages }} posts</span>
-                        <span class="year-toggle" aria-hidden="true"></span>
-                    </button>
-                    <ul class="posts-list" id="posts-{{ $group.Key }}">
-                        {{ range $visiblePages }}
-                            <li class="post-item">
-                                <a class="post-item-link" href="{{ .RelPermalink }}">
-                                    <span class="post-card-top">
-                                        <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
-                                        <span class="post-category">{{ if .Params.categories }}{{ index .Params.categories 0 }}{{ else }}未分类{{ end }}</span>
-                                    </span>
-                                    <h3 class="post-title">{{ .Title }}</h3>
-                                    <p class="post-excerpt">{{ .Summary | plainify | truncate 82 "…" }}</p>
-                                    <span class="post-arrow" aria-hidden="true">↗</span>
-                                    <span class="post-meta">
-                                        {{ with .Params.tags }}{{ range first 2 . }}<span class="post-tag">{{ . }}</span>{{ end }}{{ end }}
-                                    </span>
-                                </a>
-                            </li>
-                        {{ end }}
-                    </ul>
-                </section>
-                {{ end }}
-            {{ end }}
-        </div>
+            </div>
+        {{ end }}
     {{ end }}
 </div>

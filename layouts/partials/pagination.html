@@ -1,8 +1,6 @@
 {{ $pag := .Paginator }}
 {{ if and $pag (gt $pag.TotalPages 1) }}
-<hr>
-<div class="footer">
-<nav id="page-nav" aria-label="分页导航">
+<nav id="page-nav" class="pagination-bar" aria-label="分页导航">
     {{ if $pag.HasPrev }}
     <a href="{{ $pag.Prev.URL | relURL }}" rel="prev" class="extend prev">&laquo; {{ T "Prev" | default "Previous" }}</a>
     {{ end }}
@@ -28,5 +26,4 @@
     <a href="{{ $pag.Next.URL | relURL }}" rel="next" class="extend next">{{ T "Next" | default "Next" }} &raquo;</a>
     {{ end }}
 </nav>
-</div>
 {{ end }}

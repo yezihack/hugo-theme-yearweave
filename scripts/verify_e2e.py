@@ -376,8 +376,58 @@ def run_suite(build_dir, repo_root, screenshots_dir=None):
             page.evaluate("document.body.classList.add('dark-theme')")
             print("  [PASS] YearWeave brand/logo/intro/footer, socials (GitHub/X/RSS zero-shift), & floating-menu removal verified.")
 
+            # 4b. Paginated pages consistency (exact 10 visible cards on pages 1, 2, 3, 5 + compact bottom spacing)
+            for p_route in ["/", "/page/2/", "/page/3/", "/page/5/"]:
+                resp = page.goto(base + p_route, wait_until="networkidle")
+                assert resp.status == 200, f"{p_route} returned {resp.status}"
+                p_metrics = page.evaluate("""() => {
+                    const cards = Array.from(document.querySelectorAll('.gallery-archive .post-item'));
+                    const visibleCards = cards.filter(c => {
+                        const r = c.getBoundingClientRect();
+                        return r.width > 0 && r.height > 0;
+                    });
+                    const featureCount = document.querySelectorAll('.gallery-feature').length;
+                    const emptyTags = Array.from(document.querySelectorAll('.gallery-archive .post-tag')).filter(el => !el.textContent.trim()).length;
+                    const lastCard = visibleCards[visibleCards.length - 1];
+                    const nav = document.getElementById('page-nav');
+                    const mainEl = document.querySelector('main.content');
+                    const wrapper = document.querySelector('.wrapper');
+                    const cardToNav = (lastCard && nav) ? Math.round(nav.getBoundingClientRect().top - lastCard.getBoundingClientRect().bottom) : -1;
+                    const navToBottom = (nav && mainEl) ? Math.round(mainEl.getBoundingClientRect().bottom - nav.getBoundingClientRect().bottom) : -1;
+                    let scrollBottomGap = -1;
+                    if (nav && wrapper) {
+                        const navBottomInScroll = nav.getBoundingClientRect().bottom - wrapper.getBoundingClientRect().top + wrapper.scrollTop;
+                        scrollBottomGap = Math.round(wrapper.scrollHeight - navBottomInScroll);
+                    }
+                    return {
+                        total: cards.length,
+                        visible: visibleCards.length,
+                        featureCount,
+                        emptyTags,
+                        cardToNav,
+                        navToBottom,
+                        scrollBottomGap
+                    };
+                }""")
+                assert p_metrics["visible"] == 10, f"Expected exactly 10 visible cards on {p_route}, got {p_metrics}"
+                assert p_metrics["featureCount"] == 0, f"Paginated page {p_route} must not render .gallery-feature: {p_metrics}"
+                assert p_metrics["emptyTags"] == 0, f"Empty tag pill rendered on {p_route}: {p_metrics}"
+                assert 12 <= p_metrics["cardToNav"] <= 48, f"Excessive gap above pagination on {p_route}: {p_metrics['cardToNav']}px"
+                assert 20 <= p_metrics["navToBottom"] <= 64, f"Excessive bottom whitespace below pagination on {p_route}: {p_metrics['navToBottom']}px"
+                assert 20 <= p_metrics["scrollBottomGap"] <= 64, f"Excessive scroll bottom whitespace below pagination on {p_route}: {p_metrics['scrollBottomGap']}px"
+
+                if p_route == "/page/5/":
+                    page.evaluate("const w = document.querySelector('.wrapper'); w.scrollTop = w.scrollHeight;")
+                    page.wait_for_timeout(200)
+                    sb_top = page.evaluate("Math.round(document.querySelector('.sidebar').getBoundingClientRect().top)")
+                    assert abs(sb_top) <= 2, f"Sidebar scrolled off-screen on wide viewport: top={sb_top}px"
+                    if screenshots_dir:
+                        page.screenshot(path=os.path.join(screenshots_dir, "proof-06-page5-10cards-bottom.png"))
+            print("  [PASS] Paginated pages (/, /page/2/, /page/3/, /page/5/) each show exactly 10 cards with compact bottom spacing.")
+
             # 5. Heatmap & year selector on /posts/
             page.goto(base + "/posts/", wait_until="networkidle")
+            assert page.locator(".gallery-feature").count() == 1, "/posts/ archive should show featured latest article"
             assert page.locator(".floating-menu-container, #floatingBtn").count() == 0, "Floating menu present on /posts/"
             hm_cells = page.locator(".heatmap-cell").count()
             assert hm_cells > 300, f"Expected >300 heatmap cells, got {hm_cells}"
@@ -422,7 +472,7 @@ def run_suite(build_dir, repo_root, screenshots_dir=None):
 
             # 8. Single post page: TOC initial active heading, no emoji, copy button, prev/next relative links, theme toggle
             page.goto(base + "/", wait_until="networkidle")
-            post_href = page.locator(".gallery-feature-link").get_attribute("href")
+            post_href = page.locator(".post-item-link").first.get_attribute("href")
             page.goto(base + post_href, wait_until="networkidle")
             toc_check = page.evaluate("""() => {
                 const active = document.querySelector("#TableOfContents li.active > a");

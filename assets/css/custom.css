@@ -506,7 +506,9 @@ body.dark-theme blockquote {
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    padding: 0.5rem 0;
+    margin-top: 28px;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--gallery-line, var(--table-border-color));
 }
 
 #page-nav .prev,
@@ -788,7 +790,7 @@ body.dark-theme .back-to-top:hover {
 /* 避免遮挡内容 */
 @media (min-width: 48em) {
     .content {
-        padding-bottom: 100px;
+        padding-bottom: 48px;
     }
 }
 
@@ -4709,7 +4711,7 @@ body:not(.dark-theme) {
         max-width: none;
         min-width: 0;
         margin: 0;
-        padding: 0 clamp(28px, 5vw, 78px) 100px;
+        padding: 0 clamp(28px, 5vw, 78px) 48px;
     }
 }
 
@@ -4822,7 +4824,9 @@ body:not(.dark-theme) .sidebar-sticky .sidebar-random-box { color: var(--text-co
 .sidebar-sticky .footnote { font-size: 10px; line-height: 1.8; }
 
 /* 展厅：标题、工具条、特写 */
-.gallery-archive { padding-bottom: 40px; }
+.gallery-archive { padding-bottom: 0; }
+.gallery-archive .posts-timeline { padding: 0; }
+.gallery-archive .posts-list--paged { list-style: none; padding: 0; margin: 0; }
 .gallery-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -4970,7 +4974,8 @@ body:not(.dark-theme) .sidebar-sticky .sidebar-random-box { color: var(--text-co
 }
 
 /* 展厅：年份分组与卡片 */
-.gallery-archive .year-section { margin-bottom: 54px; scroll-margin-top: 80px; }
+.gallery-archive .year-section { margin-bottom: 44px; scroll-margin-top: 80px; }
+.gallery-archive .year-section:last-child { margin-bottom: 0; }
 .gallery-archive .posts-list { scroll-margin-top: 80px; }
 .posts-timeline .year-section { scroll-margin-top: 80px; }
 .gallery-archive .year-header {
@@ -5160,7 +5165,7 @@ body:not(.dark-theme) .sidebar-sticky .sidebar-random-box { color: var(--text-co
     .sidebar-sticky .sidebar-foot .social,
     .sidebar-sticky .sidebar-foot .site-stats,
     .sidebar-sticky .sidebar-foot .footnote { display: none; }
-    body > .wrapper > .container.content { max-width: none; margin: 0; padding: 0 20px 80px; }
+    body > .wrapper > .container.content { max-width: none; margin: 0; padding: 0 20px 40px; }
     .gallery-hero { display: block; padding: 34px 0 20px; }
     .gallery-title { font-size: 72px; margin-top: 12px; }
     .gallery-stat { text-align: left; padding-top: 18px; }
@@ -5216,6 +5221,9 @@ body.post-page .container.content > .post {
     body.has-rail > .wrapper > .sidebar {
         flex: 0 0 300px;
         width: 300px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
         align-self: flex-start;
     }
     body.has-toc > .wrapper > .container.content,
@@ -5224,10 +5232,11 @@ body.post-page .container.content > .post {
         width: 940px;
         min-width: 0;
         height: auto;
+        align-self: flex-start;
         overflow: visible;
     }
-    body.has-rail > .wrapper > .container.content { padding: 0 20px 100px; }
-    body.has-rail .cat-index { max-width: 900px; padding: 36px 0 100px; }
+    body.has-rail > .wrapper > .container.content { padding: 0 20px 48px; }
+    body.has-rail .cat-index { max-width: 900px; padding: 36px 0 48px; }
     body.has-toc > .wrapper > .article-toc,
     body.has-toc > .wrapper > .page-rail,
     body.has-rail > .wrapper > .page-rail {
