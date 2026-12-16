@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-F2B83E.svg)](./LICENSE)
 [![Hugo](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
 
-**[English](./README.md) | [简体中文](./README.cn.md)**
+**[English](./README.md) | [简体中文](./README.cn.md) | [日本語](./README.ja.md)**
 
 > A refined Hugo theme for timeless writing, thoughtful archives, and minimalist editorial storytelling.
 >
@@ -24,7 +24,41 @@
 
 ## Quick Start
 
-### 1. Install Theme
+### 1. Install Hugo & Git
+
+YearWeave requires **Hugo >= 0.101.0** (Extended edition recommended) and **Git**.
+
+```bash
+# macOS (Homebrew)
+brew install hugo
+
+# Windows (Winget)
+winget install Hugo.Hugo.Extended
+
+# Windows (Scoop)
+scoop install hugo-extended
+
+# Linux (Ubuntu / Debian)
+sudo apt update && sudo apt install -y hugo git
+```
+
+> Or download the latest prebuilt binary directly from [Hugo Releases](https://github.com/gohugoio/hugo/releases).
+
+Verify the installation:
+
+```bash
+hugo version
+```
+
+### 2. Create a Local Blog Site
+
+```bash
+hugo new site my-blog
+cd my-blog
+git init
+```
+
+### 3. Install YearWeave Theme
 
 ```bash
 # Add as a Git submodule (recommended)
@@ -34,15 +68,15 @@ git submodule add https://github.com/yezihack/hugo-theme-yearweave.git themes/hu
 git clone https://github.com/yezihack/hugo-theme-yearweave.git themes/hugo-theme-yearweave
 ```
 
-### 2. Configure
+### 4. Configure `hugo.toml`
 
-Copy the example configuration:
+Copy the example configuration (and optionally default logo/favicon assets):
 
 ```bash
-cp themes/hugo-theme-yearweave/exampleSite/hugo.toml ./
+cp themes/hugo-theme-yearweave/exampleSite/hugo.toml ./hugo.toml
 ```
 
-Edit `hugo.toml`:
+Edit `hugo.toml` and set `theme = "hugo-theme-yearweave"`:
 
 ```toml
 baseURL = 'https://your-domain.com/'
@@ -79,15 +113,20 @@ theme = "hugo-theme-yearweave"
 
 Supported built-in social icons: `github`, `x`, `twitter`, `bilibili`, `youtube`, `telegram`, `discord`, `linkedin`, `gitlab`, `mastodon`, `bluesky`, `weibo`, `zhihu`, `instagram`, `facebook`, `matrix`, `email` (any custom icon falls back to a clean globe icon). Flat keys (`github_url`, `x_url`, `bilibili_url`, `youtube_url`, `telegram_url`, `email_url`, etc.) also work out of the box.
 
-### 3. Create Content & Preview
+### 5. Create Content & Preview Locally
 
 ```bash
+# Create your first post
 hugo new posts/hello-world.md
+
+# Create the About page
 hugo new about/_index.md
-hugo server
+
+# Start local dev server (including drafts)
+hugo server -D
 ```
 
-Open `http://localhost:1313` in your browser.
+Open `http://localhost:1313` in your browser. When you are ready to publish a post, set `draft: false` in its front matter and build static files with `hugo --minify`.
 
 ## Writing Posts
 
@@ -100,6 +139,7 @@ date: 2026-01-15
 description: "Brief description"
 tags: ["hugo", "editorial"]
 categories: ["writing"]
+draft: false
 ---
 ```
 

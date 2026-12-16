@@ -43,6 +43,18 @@ if ($badFloat) {
     throw "Deprecated floating-menu reference found (must remain deleted):`n$($badFloat -join "`n")"
 }
 
+# Rule 7: Ensure trilingual READMEs (EN/ZH/JA) exist, cross-link each other, and include Hugo quick start
+foreach ($doc in @("README.md", "README.cn.md", "README.ja.md")) {
+    $docPath = Join-Path $Root $doc
+    if (-not (Test-Path $docPath)) { throw "Missing required documentation file: $doc" }
+    $docText = Get-Content -Raw -Encoding UTF8 $docPath
+    foreach ($link in @("./README.md", "./README.cn.md", "./README.ja.md", "hugo new site")) {
+        if (-not $docText.Contains($link)) {
+            throw "$doc is missing required reference: $link"
+        }
+    }
+}
+
 Write-Host "    Template hygiene checks passed." -ForegroundColor Green
 
 Write-Host "==> [2/4] L2 JavaScript Syntax Gate (node --check)" -ForegroundColor Cyan
@@ -57,8 +69,9 @@ Write-Host "    Checked $($jsFiles.Count) theme JS files: 0 syntax errors." -For
 
 Write-Host "==> [3/4] L2 Hugo Build Gate (0 errors, 0 warnings)" -ForegroundColor Cyan
 $tmpBuild = Join-Path ([System.IO.Path]::GetTempPath()) ("yearweave-check-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
+$ThemesDir = Split-Path -Parent $Root
 try {
-    $hugoOut = & hugo --noBuildLock -s "$Root\exampleSite" -d $tmpBuild 2>&1 | Out-String
+    $hugoOut = & hugo --noBuildLock --themesDir $ThemesDir -s "$Root\exampleSite" -d $tmpBuild 2>&1 | Out-String
     if ($LASTEXITCODE -ne 0) {
         throw "Hugo build failed:`n$hugoOut"
     }

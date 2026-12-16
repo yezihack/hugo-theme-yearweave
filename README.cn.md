@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-F2B83E.svg)](./LICENSE)
 [![Hugo](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
 
-**[English](./README.md) | [简体中文](./README.cn.md)**
+**[English](./README.md) | [简体中文](./README.cn.md) | [日本語](./README.ja.md)**
 
 > 一款克制、耐读的开源 Hugo 博客主题，专为长期写作、年份归档与极简编辑部叙事而设计。
 >
@@ -24,7 +24,41 @@
 
 ## 快速开始
 
-### 1. 安装主题
+### 1. 安装 Hugo 与 Git
+
+YearWeave 需要 **Hugo >= 0.101.0**（推荐 Extended 扩展版）与 **Git**。
+
+```bash
+# macOS（Homebrew）
+brew install hugo
+
+# Windows（Winget）
+winget install Hugo.Hugo.Extended
+
+# Windows（Scoop）
+scoop install hugo-extended
+
+# Linux（Ubuntu / Debian）
+sudo apt update && sudo apt install -y hugo git
+```
+
+> 也可以直接前往 [Hugo Releases](https://github.com/gohugoio/hugo/releases) 下载对应系统的最新 Extended 二进制包。
+
+安装完成后检查版本：
+
+```bash
+hugo version
+```
+
+### 2. 创建本地博客站点
+
+```bash
+hugo new site my-blog
+cd my-blog
+git init
+```
+
+### 3. 安装 YearWeave 主题
 
 ```bash
 # 推荐：作为 Git 子模块添加
@@ -34,15 +68,15 @@ git submodule add https://github.com/yezihack/hugo-theme-yearweave.git themes/hu
 git clone https://github.com/yezihack/hugo-theme-yearweave.git themes/hugo-theme-yearweave
 ```
 
-### 2. 配置站点
+### 4. 配置 `hugo.toml`
 
-复制示例配置：
+复制示例配置到博客根目录：
 
 ```bash
-cp themes/hugo-theme-yearweave/exampleSite/hugo.toml ./
+cp themes/hugo-theme-yearweave/exampleSite/hugo.toml ./hugo.toml
 ```
 
-按需修改 `hugo.toml`：
+编辑 `hugo.toml`，确保 `theme = "hugo-theme-yearweave"` 并按需修改站点信息：
 
 ```toml
 baseURL = 'https://your-domain.com/'
@@ -79,17 +113,35 @@ theme = "hugo-theme-yearweave"
 
 内置支持的社交图标：`github`、`x`、`twitter`、`bilibili`、`youtube`、`telegram`、`discord`、`linkedin`、`gitlab`、`mastodon`、`bluesky`、`weibo`、`zhihu`、`instagram`、`facebook`、`matrix`、`email`（其他自定义名称自动回退为地球链接图标）。同样支持扁平参数写法（如 `github_url`、`x_url`、`bilibili_url`、`email_url` 等）。
 
-### 3. 创建文章并本地预览
+### 5. 创建文章并本地预览
 
 ```bash
+# 创建第一篇文章
 hugo new posts/hello-world.md
+
+# 创建关于页面
 hugo new about/_index.md
-hugo server
+
+# 启动本地开发服务器（-D 同时预览草稿）
+hugo server -D
 ```
 
-访问 `http://localhost:1313` 即可预览。
+浏览器访问 `http://localhost:1313` 即可实时预览。正式发布文章时将 front matter 中的 `draft` 设为 `false`，运行 `hugo --minify` 生成 `public/` 静态文件用于部署。
 
 ## 写作与常用功能
+
+### Front Matter 示例
+
+```yaml
+---
+title: "文章标题"
+date: 2026-01-15
+description: "简短摘要"
+tags: ["hugo", "写作"]
+categories: ["随笔"]
+draft: false
+---
+```
 
 ### 插入视频
 

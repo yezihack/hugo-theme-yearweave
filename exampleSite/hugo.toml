@@ -16,8 +16,8 @@ title = "YearWeave"
 
 # 使用的主题名/路径。此处的 ../.. 仅在 exampleSite/ 目录内指向主题根目录；
 # 复制到你自己的站点时改成 "hugo-theme-yearweave"（主题放在 themes/hugo-theme-yearweave）
-theme = "../.."
-# theme = "hugo-theme-yearweave"
+# theme = "../.."
+theme = "hugo-theme-yearweave"
 
 # 列表页每页显示的文章数量
 paginate = 10

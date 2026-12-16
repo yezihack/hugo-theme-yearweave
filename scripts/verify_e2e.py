@@ -55,7 +55,8 @@ def check_lowercase_menu_compat(repo_root):
         toml = open(os.path.join(repo_root, "exampleSite", "hugo.toml"), encoding="utf-8").read()
         parent_dir = os.path.dirname(repo_root).replace("\\", "/")
         theme_name = os.path.basename(repo_root)
-        toml = f'themesDir = "{parent_dir}"\n' + toml.replace('theme = "../.."', f'theme = "{theme_name}"')
+        toml = re.sub(r'(?m)^theme\s*=\s*["\'][^"\']+["\']', f'theme = "{theme_name}"', toml, count=1)
+        toml = f'themesDir = "{parent_dir}"\n' + toml
         toml = re.sub(
             r"menu = \[[\s\S]*?\]",
             'menu = [\n'
