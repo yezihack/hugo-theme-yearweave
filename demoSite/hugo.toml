@@ -1,0 +1,87 @@
+# ==============================================================================
+# YearWeave GitHub Pages Demo Site
+# Live URL: https://yezihack.github.io/hugo-theme-yearweave/
+# ==============================================================================
+
+baseURL = "https://yezihack.github.io/hugo-theme-yearweave/"
+languageCode = "zh-CN"
+title = "YearWeave"
+theme = "hugo-theme-yearweave"
+paginate = 10
+pluralizelisttitles = false
+
+[Author]
+    name = "yezihack"
+
+[params]
+    title = "YearWeave"
+    brand = "YearWeave"
+    brand_image = "/images/logo-mark.png"
+    og_image = "/images/logo-mark.png"
+    publisher_icon = "/images/favicon.png"
+    favicon = "/images/favicon.png"
+    description = "Timeless writing, thoughtful archives. 岁月有序，文字无界。"
+    dark_mode = true
+    mainSections = ["posts"]
+    busuanzi_enable = false
+    heatmap_enable = true
+
+    menu = [
+        { Name = "Home", URL = "/" },
+        { Name = "Posts", URL = "/posts/" },
+        { Name = "Categories", URL = "/categories/" },
+        { Name = "Tags", URL = "/tags/" },
+        { Name = "About", URL = "/about/" }
+    ]
+
+    socials = [
+        { name = "GitHub", icon = "github", url = "https://github.com/yezihack/hugo-theme-yearweave" },
+        { name = "X", icon = "x", url = "https://x.com/" }
+    ]
+
+    rss_icon = true
+    rss_section = "posts"
+
+    # Sidebar colors
+    sidebar_bg_color = "#202020"
+    sidebar_img_border_color = "#515151"
+    sidebar_p_color = "#909090"
+    sidebar_h1_color = "#FFF"
+    sidebar_a_color = "#FFF"
+    sidebar_socials_color = "#FFF"
+    moon_sun_color = "#FFF"
+    moon_sun_background_color = "#515151"
+
+    # Light mode colors
+    text_color = "#222"
+    content_bg_color = "#FAF9F6"
+    post_title_color = "#303030"
+    list_color = "#5a5a5a"
+    link_color = "#268bd2"
+    date_color = "#515151"
+    table_border_color = "#E5E5E5"
+    table_stripe_color = "#F9F9F9"
+
+    # Dark mode colors
+    text_color_dark = "#eee"
+    content_bg_color_dark = "#121212"
+    post_title_color_dark = "#DBE2E9"
+    list_color_dark = "#9d9d9d"
+    link_color_dark = "#268bd2"
+    date_color_dark = "#9a9a9a"
+    table_border_color_dark = "#515151"
+    table_stripe_color_dark = "#202020"
+
+[taxonomies]
+    series = "series"
+    tags = "tags"
+    categories = "categories"
+
+[outputs]
+    home = ["HTML", "RSS", "JSON"]
+    section = ["HTML", "RSS"]
+    page = ["HTML"]
+
+[outputFormats.SearchIndex]
+    mediaType = "application/json"
+    baseName = "index"

@@ -34,9 +34,11 @@
     {{ if .Params.tags }}
     <ul class="tags">
         {{ range .Params.tags }}
+        {{ with (trim (printf "%v" .) " ") }}
         <li class="tag-{{ . | urlize }}">
             <a href="{{ printf "tags/%s/" (. | urlize) | relLangURL }}">{{ . }}</a>
         </li>
+        {{ end }}
         {{ end }}
     </ul>
     {{ end }}

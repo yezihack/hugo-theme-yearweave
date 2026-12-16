@@ -2,8 +2,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-F2B83E.svg)](./LICENSE)
 [![Hugo](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-222222?style=flat&logo=github)](https://yezihack.github.io/hugo-theme-yearweave/)
 
-**[English](./README.md) | [简体中文](./README.cn.md) | [日本語](./README.ja.md)**
+**[English](./README.md) | [简体中文](./README.cn.md) | [日本語](./README.ja.md)** | **[在线演示](https://yezihack.github.io/hugo-theme-yearweave/)**
 
 > 一款克制、耐读的开源 Hugo 博客主题，专为长期写作、年份归档与极简编辑部叙事而设计。
 >

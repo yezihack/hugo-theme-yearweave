@@ -19,7 +19,7 @@
     </header>
 
     <div class="gallery-toolbar">
-        <a href="{{ "/search/" | relURL }}" class="gallery-search" title="Search Articles (Ctrl+K)">
+        <a href="{{ "search/" | relURL }}" class="gallery-search" title="Search Articles (Ctrl+K)">
             <span aria-hidden="true">⌕</span><span>搜索标题、标签、分类…</span><kbd>Ctrl+K</kbd>
         </a>
         <div class="gallery-chips">
@@ -27,11 +27,11 @@
                 {{ $firstPost := index . 0 }}
                 {{ with $firstPost.Params.tags }}
                     {{ range first 4 . }}
-                        {{ with (trim (printf "%v" .) " ") }}<a class="gallery-chip" href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ end }}
+                        {{ with (trim (printf "%v" .) " ") }}<a class="gallery-chip" href="{{ printf "tags/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ end }}
                     {{ end }}
                 {{ end }}
             {{ end }}
-            <a class="gallery-chip" href="{{ "/tags/" | relURL }}">全部标签 ↗</a>
+            <a class="gallery-chip" href="{{ "tags/" | relURL }}">全部标签 ↗</a>
         </div>
         <span class="gallery-view-label">展厅 / Gallery</span>
     </div>

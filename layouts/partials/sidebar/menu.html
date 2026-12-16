@@ -4,7 +4,7 @@
 <nav class="side-nav" aria-label="主导航">
     <!-- Search Box -->
     <div class="sidebar-search-container">
-        <a href="{{ "/search/" | relURL }}" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+        <a href="{{ "search/" | relURL }}" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
             <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <path d="m21 21-4.35-4.35"></path>
@@ -36,8 +36,13 @@
             {{ $rawURL := or .URL .url }}
             {{ if and $name $rawURL }}
                 {{ $href := $rawURL }}
-                {{ if not (or (strings.HasPrefix $rawURL "http://") (strings.HasPrefix $rawURL "https://") (strings.HasPrefix $rawURL "mailto:")) }}
-                    {{ $href = $rawURL | relURL }}
+                {{ if not (or (strings.HasPrefix $rawURL "http://") (strings.HasPrefix $rawURL "https://") (strings.HasPrefix $rawURL "mailto:") (strings.HasPrefix $rawURL "#")) }}
+                    {{ $cleanURL := strings.TrimPrefix "/" $rawURL }}
+                    {{ if eq $cleanURL "" }}
+                        {{ $href = site.Home.RelPermalink }}
+                    {{ else }}
+                        {{ $href = $cleanURL | relURL }}
+                    {{ end }}
                 {{ end }}
                 {{ $itemPath := printf "/%s/" (trim $href "/") }}
                 {{ if eq $itemPath "//" }}{{ $itemPath = "/" }}{{ end }}
@@ -46,7 +51,15 @@
         {{ end }}
     {{ else if .Site.Menus.main }}
         {{ range .Site.Menus.main }}
-            {{ $href := .URL | relURL }}
+            {{ $href := .URL }}
+            {{ if not (or (strings.HasPrefix $href "http://") (strings.HasPrefix $href "https://") (strings.HasPrefix $href "mailto:") (strings.HasPrefix $href "#")) }}
+                {{ $cleanURL := strings.TrimPrefix "/" $href }}
+                {{ if eq $cleanURL "" }}
+                    {{ $href = site.Home.RelPermalink }}
+                {{ else }}
+                    {{ $href = $cleanURL | relURL }}
+                {{ end }}
+            {{ end }}
             {{ $itemPath := printf "/%s/" (trim $href "/") }}
             {{ if eq $itemPath "//" }}{{ $itemPath = "/" }}{{ end }}
             <a href="{{ $href }}"{{ if eq $currentPath $itemPath }} class="is-active"{{ end }}>{{ .Name }}</a>

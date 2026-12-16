@@ -10,7 +10,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- favicon -->
-    <link rel="icon" href={{ .Site.Params.favicon | default "/favicon.png" }}>
+    {{- $favicon := .Site.Params.favicon | default "images/favicon.png" -}}
+    {{- if not (or (strings.HasPrefix $favicon "http://") (strings.HasPrefix $favicon "https://") (strings.HasPrefix $favicon "data:")) -}}
+        {{- $favicon = (strings.TrimPrefix "/" $favicon) | relURL -}}
+    {{- end -}}
+    <link rel="icon" href="{{ $favicon }}">
 
     <!-- META -->
     {{ partial "head/meta.html" . }}

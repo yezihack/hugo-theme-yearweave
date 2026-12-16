@@ -1,12 +1,16 @@
 <div class="sidebar-about">
     <h1 class="brand">
         {{ if .Site.Params.brand_image }}
-            <a class="brand-mark-link" href="{{ "/" | relURL }}">
-                <img src="{{ .Site.Params.brand_image | relURL }}" alt="brand image">
+            {{- $brandImg := .Site.Params.brand_image -}}
+            {{- if not (or (strings.HasPrefix $brandImg "http://") (strings.HasPrefix $brandImg "https://") (strings.HasPrefix $brandImg "data:")) -}}
+                {{- $brandImg = (strings.TrimPrefix "/" $brandImg) | relURL -}}
+            {{- end -}}
+            <a class="brand-mark-link" href="{{ site.Home.RelPermalink }}">
+                <img src="{{ $brandImg }}" alt="brand image">
             </a>
         {{ end }}
         {{ if .Site.Params.brand }}
-            <a class="brand-word-link" href="{{ "/" | relURL }}">
+            <a class="brand-word-link" href="{{ site.Home.RelPermalink }}">
                 <span>{{ .Site.Params.brand }}</span>
             </a>
         {{ end }}

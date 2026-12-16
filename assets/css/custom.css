@@ -4961,7 +4961,7 @@ body:not(.dark-theme) .sidebar-sticky .sidebar-random-box { color: var(--text-co
     height: 210px;
     right: -40px;
     top: -40px;
-    background: url('/images/logo-mark.png') center / contain no-repeat;
+    background: url('../images/logo-mark.png') center / contain no-repeat;
     opacity: .12;
 }
 .gallery-feature-type span {

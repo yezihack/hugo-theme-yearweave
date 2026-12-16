@@ -2,8 +2,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-F2B83E.svg)](./LICENSE)
 [![Hugo](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-222222?style=flat&logo=github)](https://yezihack.github.io/hugo-theme-yearweave/)
 
-**[English](./README.md) | [简体中文](./README.cn.md) | [日本語](./README.ja.md)**
+**[English](./README.md) | [简体中文](./README.cn.md) | [日本語](./README.ja.md)** | **[Live Demo](https://yezihack.github.io/hugo-theme-yearweave/)**
 
 > A refined Hugo theme for timeless writing, thoughtful archives, and minimalist editorial storytelling.
 >

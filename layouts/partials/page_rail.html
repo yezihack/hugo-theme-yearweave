@@ -50,7 +50,7 @@
       <h2 class="rail-title">年份跳转</h2>
       <ul class="rail-years">
         {{ range $archivePages.GroupByDate "2006" }}
-          <li><a href="{{ relURL "/posts/" }}#posts-{{ .Key }}"><span>{{ .Key }}</span><span>{{ len .Pages }}</span></a></li>
+          <li><a href="{{ "posts/" | relURL }}#posts-{{ .Key }}"><span>{{ .Key }}</span><span>{{ len .Pages }}</span></a></li>
         {{ end }}
       </ul>
       <div class="rail-divider"></div>

@@ -55,6 +55,24 @@ foreach ($doc in @("README.md", "README.cn.md", "README.ja.md")) {
     }
 }
 
+# Rule 8: Ensure subpath-safe URLs (no leading '/' passed to relURL or CSS url())
+$layoutFiles = Get-ChildItem "$Root\layouts" -Recurse -File
+$badRelUrl = $layoutFiles | Select-String -Pattern 'relURL\s*"/|"/[^"]*"\s*\|\s*relURL' -ErrorAction SilentlyContinue
+if ($badRelUrl) {
+    throw "Root-leading path passed to relURL breaks GitHub Pages subpath deployments:`n$($badRelUrl -join "`n")"
+}
+$cssFiles = Get-ChildItem "$Root\assets\css" -Recurse -File
+$badCssUrl = $cssFiles | Select-String -Pattern 'url\(["'']?/' -ErrorAction SilentlyContinue
+if ($badCssUrl) {
+    throw "Root-leading CSS url('/...') breaks GitHub Pages subpath deployments (use '../...'):`n$($badCssUrl -join "`n")"
+}
+if (-not (Test-Path "$Root\.github\workflows\pages.yml")) {
+    throw "Missing GitHub Pages workflow: .github/workflows/pages.yml"
+}
+if (-not (Test-Path "$Root\demoSite\hugo.toml")) {
+    throw "Missing GitHub Pages demo site config: demoSite/hugo.toml"
+}
+
 Write-Host "    Template hygiene checks passed." -ForegroundColor Green
 
 Write-Host "==> [2/4] L2 JavaScript Syntax Gate (node --check)" -ForegroundColor Cyan
@@ -69,19 +87,30 @@ Write-Host "    Checked $($jsFiles.Count) theme JS files: 0 syntax errors." -For
 
 Write-Host "==> [3/4] L2 Hugo Build Gate (0 errors, 0 warnings)" -ForegroundColor Cyan
 $tmpBuild = Join-Path ([System.IO.Path]::GetTempPath()) ("yearweave-check-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
+$tmpDemoRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("yearweave-demo-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
 $ThemesDir = Split-Path -Parent $Root
+$ThemeName = Split-Path -Leaf $Root
 try {
-    $hugoOut = & hugo --noBuildLock --themesDir $ThemesDir -s "$Root\exampleSite" -d $tmpBuild 2>&1 | Out-String
+    $hugoOut = & hugo --noBuildLock --themesDir $ThemesDir --theme $ThemeName -s "$Root\exampleSite" -d $tmpBuild 2>&1 | Out-String
     if ($LASTEXITCODE -ne 0) {
-        throw "Hugo build failed:`n$hugoOut"
+        throw "Hugo build (exampleSite) failed:`n$hugoOut"
     }
     if ($hugoOut -match '(?m)^\s*WARN\b') {
-        throw "Hugo build emitted warnings (must be 0 warnings):`n$hugoOut"
+        throw "Hugo build (exampleSite) emitted warnings (must be 0 warnings):`n$hugoOut"
     }
-    Write-Host "    Hugo build succeeded cleanly with 0 errors and 0 warnings." -ForegroundColor Green
+
+    $demoOutDir = Join-Path $tmpDemoRoot "hugo-theme-yearweave"
+    $demoOut = & hugo --noBuildLock --gc --minify --themesDir $ThemesDir --theme $ThemeName -s "$Root\demoSite" -d $demoOutDir --baseURL "https://yezihack.github.io/hugo-theme-yearweave/" 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {
+        throw "Hugo build (demoSite subpath) failed:`n$demoOut"
+    }
+    if ($demoOut -match '(?m)^\s*WARN\b') {
+        throw "Hugo build (demoSite subpath) emitted warnings (must be 0 warnings):`n$demoOut"
+    }
+    Write-Host "    Hugo build succeeded cleanly for exampleSite & demoSite (subpath) with 0 errors and 0 warnings." -ForegroundColor Green
 
     Write-Host "==> [4/4] L3 Live Runtime & Regression Proof (Playwright)" -ForegroundColor Cyan
-    $pyArgs = @("$Root\scripts\verify_e2e.py", "--build-dir", $tmpBuild, "--repo-root", $Root)
+    $pyArgs = @("$Root\scripts\verify_e2e.py", "--build-dir", $tmpBuild, "--demo-root", $tmpDemoRoot, "--repo-root", $Root)
     if ($ScreenshotsDir -ne "") {
         $pyArgs += @("--screenshots", $ScreenshotsDir)
     }
@@ -92,6 +121,9 @@ try {
 } finally {
     if (Test-Path $tmpBuild) {
         Remove-Item -Recurse -Force $tmpBuild -ErrorAction SilentlyContinue
+    }
+    if (Test-Path $tmpDemoRoot) {
+        Remove-Item -Recurse -Force $tmpDemoRoot -ErrorAction SilentlyContinue
     }
 }
 

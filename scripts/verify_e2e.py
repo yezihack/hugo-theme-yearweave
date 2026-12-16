@@ -577,13 +577,129 @@ def run_suite(build_dir, repo_root, screenshots_dir=None):
     print("  [PASS] 0 console errors, 0 page errors, 0 HTTP 4xx/5xx across entire E2E suite.")
 
 
+def verify_demo_subpath(demo_root: str, screenshots_dir: str | None):
+    """Verify demoSite deployed under GitHub Pages project subpath (/hugo-theme-yearweave/)."""
+    sub = "/hugo-theme-yearweave"
+    httpd, base = start_server(demo_root)
+    demo_errors = []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            ctx = browser.new_context(viewport={"width": 1500, "height": 960})
+            page = ctx.new_page()
+            page.on("console", lambda m: demo_errors.append(f"demo console.{m.type}: {m.text}") if m.type == "error" else None)
+            page.on("pageerror", lambda e: demo_errors.append(f"demo pageerror: {e}"))
+            page.on("response", lambda r: demo_errors.append(f"demo HTTP {r.status} {r.url}") if r.status >= 400 else None)
+
+            # 1. Home (Page 1 -> 10 cards) & Page 2 (-> 2 cards) + active menu + subpath prefix
+            resp = page.goto(base + sub + "/", wait_until="networkidle")
+            assert resp.status == 200, f"demoSite home returned {resp.status}"
+            home_info = page.evaluate("""(sub) => {
+                const nav = Array.from(document.querySelectorAll('.side-nav > a')).map(a => ({
+                    text: a.textContent.trim(),
+                    href: a.getAttribute('href'),
+                    active: a.classList.contains('is-active')
+                }));
+                const brandImg = document.querySelector('.brand-mark-link img');
+                const fav = document.querySelector('link[rel="icon"]');
+                const cards = document.querySelectorAll('.gallery-archive .post-item').length;
+                const features = document.querySelectorAll('.gallery-feature').length;
+                const rss = document.querySelector('.sidebar-socials a[data-social="rss"]');
+                return {
+                    nav,
+                    brandSrc: brandImg ? brandImg.getAttribute('src') : '',
+                    brandOk: brandImg ? (brandImg.complete && brandImg.naturalWidth > 0) : false,
+                    favHref: fav ? fav.getAttribute('href') : '',
+                    cards,
+                    features,
+                    rssHref: rss ? rss.getAttribute('href') : ''
+                };
+            }""", sub)
+            assert len(home_info["nav"]) == 5, f"demoSite expected 5 nav items: {home_info}"
+            assert all(n["href"].startswith(sub + "/") for n in home_info["nav"]), f"demoSite nav missing subpath prefix: {home_info['nav']}"
+            assert [n["text"] for n in home_info["nav"] if n["active"]] == ["Home"], f"demoSite Home not active: {home_info['nav']}"
+            assert home_info["brandSrc"].startswith(sub + "/") and home_info["brandOk"], f"demoSite brand logo failed: {home_info}"
+            assert home_info["favHref"].startswith(sub + "/"), f"demoSite favicon missing subpath: {home_info}"
+            assert home_info["rssHref"].startswith(sub + "/"), f"demoSite RSS missing subpath: {home_info}"
+            assert home_info["cards"] == 10 and home_info["features"] == 0, f"demoSite page 1 expected 10 cards & 0 feature: {home_info}"
+            if screenshots_dir:
+                page.screenshot(path=os.path.join(screenshots_dir, "proof-07-demosite-subpath-home.png"))
+
+            # Page 2
+            resp = page.goto(base + sub + "/page/2/", wait_until="networkidle")
+            assert resp.status == 200
+            p2_cards = page.locator(".gallery-archive .post-item").count()
+            assert p2_cards == 2, f"demoSite page 2 expected 2 cards, got {p2_cards}"
+
+            # 2. Subpath year jump from Home -> /hugo-theme-yearweave/posts/#posts-2024
+            page.goto(base + sub + "/", wait_until="networkidle")
+            with page.expect_navigation(wait_until="networkidle"):
+                page.click('.rail-years a[href$="#posts-2024"]')
+            page.wait_for_timeout(300)
+            assert (sub + "/posts/#posts-2024") in page.url, f"demoSite year jump wrong URL: {page.url}"
+            sec_2024_open = page.evaluate("!document.querySelector('.year-section[data-year=\"2024\"]').classList.contains('is-collapsed')")
+            assert sec_2024_open, "demoSite 2024 section not expanded after year jump"
+
+            # 3. Subpath Search & Tag Link
+            page.goto(base + sub + "/search/", wait_until="networkidle")
+            page.fill("#search-input", "KaTeX")
+            page.wait_for_timeout(450)
+            res_count = page.locator(".search-result-item").count()
+            assert res_count >= 1, f"demoSite search 'KaTeX' returned {res_count}"
+            res_href = page.locator(".search-result-title").first.get_attribute("href")
+            assert res_href.startswith(sub + "/posts/"), f"demoSite search permalink missing subpath: {res_href}"
+            tag_href = page.locator(".search-result-tag").first.get_attribute("href")
+            assert tag_href.startswith(sub + "/tags/"), f"demoSite search tag link missing subpath: {tag_href}"
+            assert page.goto(base + tag_href, wait_until="networkidle").status == 200
+
+            # 4. Subpath Code+Tabs & KaTeX Math & Categories & Tags & About & Random Article
+            for route in [
+                sub + "/posts/code-blocks-and-tabs/",
+                sub + "/posts/math-and-katex-showcase/",
+                sub + "/categories/",
+                sub + "/tags/",
+                sub + "/about/",
+            ]:
+                assert page.goto(base + route, wait_until="networkidle").status == 200, f"demoSite route failed: {route}"
+
+            page.goto(base + sub + "/posts/math-and-katex-showcase/", wait_until="networkidle")
+            assert page.locator(".katex").count() > 0, "demoSite KaTeX failed to render"
+
+            page.goto(base + sub + "/posts/code-blocks-and-tabs/", wait_until="networkidle")
+            assert page.locator(".copy-button").count() > 0, "demoSite copy buttons missing"
+            tabs_count = page.locator(".tabs .tab").count()
+            assert tabs_count == 3, f"demoSite expected 3 tabs, got {tabs_count}"
+            page.locator(".tabs .tab").nth(1).click()
+            page.wait_for_timeout(120)
+            assert page.locator(".tabs .tab").nth(1).evaluate("el => el.classList.contains('active')"), "demoSite tab switch failed"
+
+            page.goto(base + sub + "/", wait_until="networkidle")
+            with page.expect_navigation(wait_until="networkidle"):
+                page.click("#random-post-btn")
+            assert (sub + "/posts/") in page.url, f"demoSite random article missing subpath: {page.url}"
+
+            browser.close()
+    finally:
+        httpd.shutdown()
+
+    if demo_errors:
+        print("DEMO SUBPATH FAILURES DETECTED:", file=sys.stderr)
+        for e in demo_errors:
+            print("  -", e, file=sys.stderr)
+        sys.exit(1)
+    print("  [PASS] demoSite subpath (/hugo-theme-yearweave/) verified: 12 posts, 10+2 pagination, year-jump, search, tabs, KaTeX, random article, 0 errors.")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--build-dir", required=True)
     parser.add_argument("--repo-root", required=True)
+    parser.add_argument("--demo-root", default=None)
     parser.add_argument("--screenshots", default=None)
     args = parser.parse_args()
     run_suite(args.build_dir, args.repo_root, args.screenshots or None)
+    if args.demo_root:
+        verify_demo_subpath(args.demo_root, args.screenshots or None)
 
 
 if __name__ == "__main__":
